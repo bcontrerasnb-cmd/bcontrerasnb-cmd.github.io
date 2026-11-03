@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bastian Contreras | Software Developer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root { --bg-dark: #0f172a; --card-bg: #1e293b; --accent: #3b82f6; }
+        body { background-color: var(--bg-dark); color: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .hero { padding: 80px 0; background: linear-gradient(180deg, rgba(15,23,42,1) 0%, rgba(30,41,59,1) 100%); border-bottom: 1px solid #334155; }
+        .badge-tech { background-color: #334155; color: #94a3b8; font-weight: 500; }
+        .card-portfolio { background-color: var(--card-bg); border: 1px solid #334155; border-radius: 12px; transition: transform 0.3s ease; height: 100%; }
+        .card-portfolio:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .btn-demo { background-color: var(--accent); color: white; font-weight: bold; }
+        .btn-demo:hover { background-color: #2563eb; color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <header class="hero text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold text-white mb-3">Bastian Contreras</h1>
+            <p class="lead text-info mb-4">Analista Programador | Full Stack Developer</p>
+            <p class="text-secondary mx-auto" style="max-width: 600px;">
+                Desarrollador de software con experiencia en soluciones corporativas multiplataforma. 
+                Especializado en arquitecturas backend (Java, C#, PHP) y ecosistemas frontend (Angular, Flutter).
+            </p>
+            <div class="mt-4">
+                <a href="https://github.com/bcontrerasnb-cmd" target="_blank" class="btn btn-outline-light me-2"><i class="bi bi-github me-2"></i>Mi GitHub</a>
+                <a href="mailto:bcontreras.nb@gmail.com" class="btn btn-outline-info"><i class="bi bi-envelope me-2"></i>Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Projects Section -->
+    <section class="container py-5">
+        <h2 class="fw-bold mb-5 text-center"><i class="bi bi-briefcase-fill me-2 text-primary"></i>Proyectos Destacados</h2>
+        
+        <div class="row g-4">
+            
+            <!-- Proyecto 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-portfolio p-4 d-flex flex-column">
+                    <h5 class="fw-bold text-white mb-2">Ecosistema Field Operations</h5>
+                    <p class="small text-secondary mb-3">Plataforma dual para central de despacho y técnicos en terreno.</p>
+                    <div class="mb-3">
+                        <span class="badge badge-tech me-1">Angular</span>
+                        <span class="badge badge-tech me-1">Flutter</span>
+                        <span class="badge badge-tech">RxJS</span>
+                    </div>
+                    <div class="mt-auto pt-3 border-top border-secondary">
+                        <a href="https://github.com/bcontrerasnb-cmd/field-operations-dual-app" target="_blank" class="btn btn-sm btn-outline-light w-100 mb-2"><i class="bi bi-code-slash me-2"></i>Ver Código</a>
+                        <!-- En el futuro cambiaremos el # por el link de tu app desplegada -->
+                        <a href="#" class="btn btn-sm btn-demo w-100"><i class="bi bi-play-circle me-2"></i>Ver Demo UI</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyecto 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-portfolio p-4 d-flex flex-column">
+                    <h5 class="fw-bold text-white mb-2">Helpdesk IT N2</h5>
+                    <p class="small text-secondary mb-3">Web API corporativa para gestión de incidentes y escalamiento a Nivel 2.</p>
+                    <div class="mb-3">
+                        <span class="badge badge-tech me-1">C# .NET 10</span>
+                        <span class="badge badge-tech me-1">SQL Server</span>
+                        <span class="badge badge-tech">EF Core</span>
+                    </div>
+                    <div class="mt-auto pt-3 border-top border-secondary">
+                        <a href="https://github.com/bcontrerasnb-cmd/dotnet-helpdesk-api" target="_blank" class="btn btn-sm btn-outline-light w-100 mb-2"><i class="bi bi-code-slash me-2"></i>Ver Código</a>
+                        <a href="#" class="btn btn-sm btn-demo w-100"><i class="bi bi-file-earmark-api me-2"></i>Ver Swagger API</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyecto 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-portfolio p-4 d-flex flex-column">
+                    <h5 class="fw-bold text-white mb-2">Plataforma E-learning</h5>
+                    <p class="small text-secondary mb-3">API RESTful para gestión académica, alumnos y evaluaciones.</p>
+                    <div class="mb-3">
+                        <span class="badge badge-tech me-1">Java 21</span>
+                        <span class="badge badge-tech me-1">Spring Boot</span>
+                        <span class="badge badge-tech">MySQL</span>
+                    </div>
+                    <div class="mt-auto pt-3 border-top border-secondary">
+                        <a href="https://github.com/bcontrerasnb-cmd/java-elearning-platform" target="_blank" class="btn btn-sm btn-outline-light w-100 mb-2"><i class="bi bi-code-slash me-2"></i>Ver Código</a>
+                        <a href="#" class="btn btn-sm btn-demo w-100"><i class="bi bi-play-circle me-2"></i>Ver Demo API</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyecto 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-portfolio p-4 d-flex flex-column">
+                    <h5 class="fw-bold text-white mb-2">ERP & POS</h5>
+                    <p class="small text-secondary mb-3">Sistema de inventario y caja con transacciones ACID.</p>
+                    <div class="mb-3">
+                        <span class="badge badge-tech me-1">PHP 8</span>
+                        <span class="badge badge-tech me-1">CodeIgniter 4</span>
+                        <span class="badge badge-tech">Bootstrap 5</span>
+                    </div>
+                    <div class="mt-auto pt-3 border-top border-secondary">
+                        <a href="https://github.com/bcontrerasnb-cmd/php-codeigniter-pos" target="_blank" class="btn btn-sm btn-outline-light w-100 mb-2"><i class="bi bi-code-slash me-2"></i>Ver Código</a>
+                        <a href="#" class="btn btn-sm btn-demo w-100"><i class="bi bi-play-circle me-2"></i>Ver Demo UI</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proyecto 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card-portfolio p-4 d-flex flex-column">
+                    <h5 class="fw-bold text-white mb-2">Tablero Kanban</h5>
+                    <p class="small text-secondary mb-3">Gestor visual interactivo de tareas con LocalStorage.</p>
+                    <div class="mb-3">
+                        <span class="badge badge-tech me-1">JavaScript</span>
+                        <span class="badge badge-tech me-1">CSS Grid</span>
+                        <span class="badge badge-tech">HTML5</span>
+                    </div>
+                    <div class="mt-auto pt-3 border-top border-secondary">
+                        <a href="https://github.com/bcontrerasnb-cmd/kanban-board-web" target="_blank" class="btn btn-sm btn-outline-light w-100 mb-2"><i class="bi bi-code-slash me-2"></i>Ver Código</a>
+                        <a href="#" class="btn btn-sm btn-demo w-100"><i class="bi bi-browser-chrome me-2"></i>Probar Kanban</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
