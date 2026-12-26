@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+    <style id="cv-print-enhancements">
+        .cv-toolbar {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 9999;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            background: rgba(19, 19, 22, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            padding: 8px 10px;
+            border-radius: 999px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        .cv-toolbar a,
+        .cv-toolbar button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 999px;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        .cv-toolbar a:hover,
+        .cv-toolbar button:hover {
+            transform: translateY(-1px);
+            opacity: 0.92;
+        }
+        .cv-btn-back {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+        }
+        .cv-btn-pdf {
+            background: #ffffff;
+            color: #111827;
+        }
+        @media screen {
+            body {
+                padding-top: 76px !important;
+            }
+        }
+        @media print {
+            .cv-toolbar {
+                display: none !important;
+            }
+            html, body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                min-height: auto !important;
+                display: block !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body > div {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+            }
+            @page {
+                margin: 10mm;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 p-8 flex items-center justify-center min-h-screen">
+    <div id="cv-portfolio-toolbar" class="cv-toolbar" role="navigation" aria-label="Acciones del currículum">
+        <a id="cvBackLink" href="./" class="cv-btn-back">&#8592; Portafolio</a>
+        <button type="button" onclick="window.print()" class="cv-btn-pdf">&#128424; Guardar PDF</button>
+    </div>
+
+    <!-- Contenedor principal del CV -->
+    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden max-w-5xl w-full flex flex-col md:flex-row">
+        
+        <!-- Columna Izquierda - Información personal y contacto -->
+        <div class="bg-gray-800 text-white p-10 md:w-1/3">
+            <div class="flex flex-col items-center text-center mb-10">
+                <h1 class="text-3xl font-bold tracking-wide">Bastian Harry Contreras Aguilera</h1>
+                <p class="text-lg text-gray-400 mt-2">Analista Programador (Titulado)</p>
+            </div>
+
+            <!-- Sección de Contacto -->
+            <div class="mb-8">
+                <h2 class="text-xl font-semibold mb-4 text-gray-300">Contacto</h2>
+                <div class="space-y-2 text-sm text-gray-400">
+                    <p class="flex items-center"><span class="mr-2 text-gray-500">📞</span>+56966750104</p>
+                    <p class="flex items-center"><span class="mr-2 text-gray-500">📧</span>bcontreras.nb@gmail.com</p>
+                    <p class="flex items-center"><span class="mr-2 text-gray-500">📍</span>Guadantún #147, Linares</p>
+                    <p class="flex items-center truncate"><span class="mr-2 text-gray-500">💻</span><a href="https://github.com/bcontrerasnb-cmd" target="_blank" class="hover:underline text-gray-300">github.com/bcontrerasnb-cmd</a></p>
+                    <p class="flex items-center truncate"><span class="mr-2 text-gray-500">🌐</span><a href="https://bcontrerasnb-cmd.github.io/" target="_blank" rel="noopener noreferrer" class="hover:underline text-gray-300">bcontrerasnb-cmd.github.io</a></p>
+                </div>
+            </div>
+
+            <!-- Sección de Habilidades Técnicas -->
+            <div class="space-y-6">
+                <div>
+                    <h2 class="text-xl font-semibold mb-3 text-gray-200 border-b border-gray-700 pb-1">Lenguajes y Backend</h2>
+                    <ul class="space-y-1.5 text-sm text-gray-300">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>Java (Spring Boot / JPA / Hibernate)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>PHP (CodeIgniter & PHP Nativo)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>Python (POO, Scripting y Automatización)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>JavaScript (ES6+) & TypeScript</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>Arquitectura RESTful APIs & MVC</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold mb-3 text-gray-200 border-b border-gray-700 pb-1">Frontend</h2>
+                    <ul class="space-y-1.5 text-sm text-gray-300">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>React.js</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>HTML5 & CSS3</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>jQuery & Manipulación del DOM</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>Tailwind CSS & Bootstrap</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold mb-3 text-gray-200 border-b border-gray-700 pb-1">Bases de Datos</h2>
+                    <ul class="space-y-1.5 text-sm text-gray-300">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>SQL (PostgreSQL, MySQL, Oracle)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>NoSQL (MongoDB)</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="text-xl font-semibold mb-3 text-gray-200 border-b border-gray-700 pb-1">Herramientas y Entornos</h2>
+                    <ul class="space-y-1.5 text-sm text-gray-300">
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>Control de versiones: Git & GitHub</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>Docker (Contenedores básicos)</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>Postman, VS Code & IntelliJ IDEA</li>
+                        <li class="flex items-center"><span class="w-2 h-2 bg-emerald-400 rounded-full mr-2"></span>Entornos Linux / Bash & Scrum / Agile</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Columna Derecha - Resumen, experiencia y educación -->
+        <div class="p-10 md:w-2/3">
+
+            <!-- Sección de Perfil -->
+            <div class="mb-10">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-4">Perfil Profesional</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Titulado como Técnico de Nivel Superior Analista Programador y certificado como Desarrollador Java Full Stack. Experiencia práctica en el ciclo completo de desarrollo de software: arquitectura MVC, diseño e implementación de APIs RESTful, persistencia y modelado de bases de datos relacionales (SQL) y no relacionales (NoSQL). Dominio de ecosistemas backend con <strong>Java (Spring Boot)</strong> y <strong>PHP (CodeIgniter)</strong>, junto con interfaces web dinámicas construidas en <strong>JavaScript</strong>, <strong>React.js</strong>, <strong>jQuery</strong>, <strong>HTML5</strong> y <strong>CSS3</strong>. Combino alta capacidad analítica para resolución de incidencias complejas y diagnóstico técnico con adaptación a metodologías ágiles y trabajo colaborativo con Git.
+                </p>
+            </div>
+
+            <!-- Sección de Experiencia Laboral -->
+            <div class="mb-10">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-6">Experiencia Laboral</h2>
+                <div class="space-y-8">
+                    <!-- Empleo 1: Tallerista -->
+                    <div class="flex">
+                        <div class="w-1 bg-gray-200 rounded-full mr-4"></div>
+                        <div>
+                            <p class="text-gray-500 text-sm">Actualmente</p>
+                            <h3 class="text-lg font-semibold text-gray-800">Tallerista de Programación en Python</h3>
+                            <p class="text-gray-600">Colegio Concepción Linares</p>
+                        </div>
+                    </div>
+                    <!-- Empleo 2: Desarrollo Particular -->
+                    <div class="flex">
+                        <div class="w-1 bg-gray-200 rounded-full mr-4"></div>
+                        <div>
+                            <p class="text-gray-500 text-sm">2024 - Presente</p>
+                            <h3 class="text-lg font-semibold text-gray-800">Desarrollador de Software Independiente</h3>
+                            <p class="text-gray-600">Proyectos y Soluciones de Software Particulares</p>
+                        </div>
+                    </div>
+                    <!-- Empleo 3: Soporte Técnico Nivel 2 / Backoffice -->
+                    <div class="flex">
+                        <div class="w-1 bg-gray-200 rounded-full mr-4"></div>
+                        <div>
+                            <p class="text-gray-500 text-sm">2017 - 2023</p>
+                            <h3 class="text-lg font-semibold text-gray-800">Ejecutivo Técnico Nivel 2 y Backoffice</h3>
+                            <p class="text-gray-600">Atento S.A. (Campaña Grupo GTD Telecomunicaciones)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Antecedentes Académicos -->
+            <div class="mb-10">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-6">Antecedentes Académicos</h2>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mr-4 mt-2"></div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">Técnico Nivel Superior Analista Programador</h3>
+                            <p class="text-gray-600">Titulado</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mr-4 mt-2"></div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">Enseñanza Media y Básica</h3>
+                            <p class="text-gray-600">Centro Educacional Católico Didascalio Santa María</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de Cursos -->
+            <div>
+                <h2 class="text-2xl font-semibold text-gray-700 mb-6">Certificaciones y Cursos</h2>
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-start">
+                        <span class="text-green-500 font-bold mr-2 mt-0.5">✓</span>
+                        <div>
+                            <span class="font-semibold text-gray-800">Desarrollador Java Full Stack</span> — Talento Digital
+                            <a href="https://www.acreditta.com/credential/563932be-9105-43e1-978c-6c5c27b61f64?utm_source=copy&resource_type=badge&resource=563932be-9105-43e1-978c-6c5c27b61f64" target="_blank" class="text-blue-600 hover:underline text-sm font-medium block sm:inline sm:ml-2">
+                                🎖️ Ver Credencial Digital Acreditta
+                            </a>
+                        </div>
+                    </li>
+                    <li class="flex items-center">
+                        <span class="text-green-500 font-bold mr-2">✓</span>
+                        <span>2 Cursos SENCE de atención al cliente aprobados (100 hrs c/u)</span>
+                    </li>
+                    <li class="flex items-center">
+                        <span class="text-green-500 font-bold mr-2">✓</span>
+                        <span>1 Curso de Excel intermedio-avanzado aprobado</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const back = params.get('portfolio');
+            if (back) {
+                const link = document.getElementById('cvBackLink');
+                if (link) link.href = back;
+            }
+            if (params.get('print') === '1') {
+                window.addEventListener('load', function () {
+                    const ready = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+                    ready.then(function () {
+                        setTimeout(function () { window.print(); }, 450);
+                    });
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,25 +1,71 @@
 <!DOCTYPE html>
-<html lang="es" data-bs-theme="dark">
+<html lang="es" data-theme="dark" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bastian Contreras | Analista Programador & Full Stack Developer</title>
+    <title>Bastián Contreras | Analista Programador &amp; Full Stack Developer</title>
+    <meta name="description" content="Portafolio de Bastián Contreras: aplicaciones web, APIs REST empresariales en Java, C#, PHP y Python, apps móviles y analítica de datos.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
     <style>
-        :root {
-            --bg-primary: #090d16;
-            --bg-secondary: #111827;
-            --card-glass: rgba(17, 24, 39, 0.72);
-            --border-glass: rgba(148, 163, 184, 0.14);
-            --accent-blue: #3b82f6;
-            --accent-cyan: #06b6d4;
-            --accent-whatsapp: #22c55e;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+        :root,
+        [data-theme="dark"] {
+            --bg: #131316;
+            --bg-elevated: #19191f;
+            --bg-surface: rgba(255, 255, 255, 0.035);
+            --bg-surface-hover: rgba(255, 255, 255, 0.06);
+            --nav-bg: rgba(19, 19, 22, 0.78);
+            --text-primary: #f5f5f7;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.18);
+            --pill-bg: rgba(255, 255, 255, 0.08);
+            --pill-text: #d4d4d8;
+            --cta-bg: #ffffff;
+            --cta-text: #111114;
+            --cta-hover: #e4e4e7;
+            --accent-teal: #2dd4bf;
+            --accent-violet: #8b5cf6;
+            --accent-coral: #ff4b6e;
+            --glow-violet: rgba(139, 92, 246, 0.24);
+            --glow-magenta: rgba(217, 70, 239, 0.13);
+            --glow-teal: rgba(45, 212, 191, 0.15);
+            --glow-hero: rgba(99, 102, 241, 0.12);
+            --chip-bg: rgba(255, 255, 255, 0.06);
+            --chip-text: #d4d4d8;
+            --shadow-card: 0 20px 40px -20px rgba(0, 0, 0, 0.65);
+        }
+
+        [data-theme="light"] {
+            --bg: #f7f7fa;
+            --bg-elevated: #ffffff;
+            --bg-surface: #ffffff;
+            --bg-surface-hover: #f1f2f7;
+            --nav-bg: rgba(247, 247, 250, 0.85);
+            --text-primary: #141418;
+            --text-secondary: #52525b;
+            --text-muted: #71717a;
+            --border-subtle: rgba(20, 20, 24, 0.09);
+            --border-strong: rgba(20, 20, 24, 0.2);
+            --pill-bg: rgba(20, 20, 24, 0.06);
+            --pill-text: #3f3f46;
+            --cta-bg: #141418;
+            --cta-text: #ffffff;
+            --cta-hover: #27272a;
+            --accent-teal: #0d9488;
+            --accent-violet: #7c3aed;
+            --accent-coral: #e11d48;
+            --glow-violet: rgba(139, 92, 246, 0.13);
+            --glow-magenta: rgba(217, 70, 239, 0.07);
+            --glow-teal: rgba(20, 184, 166, 0.12);
+            --glow-hero: rgba(99, 102, 241, 0.08);
+            --chip-bg: rgba(20, 20, 24, 0.05);
+            --chip-text: #3f3f46;
+            --shadow-card: 0 18px 36px -22px rgba(15, 23, 42, 0.25);
         }
 
         html {
@@ -27,601 +73,1083 @@
         }
 
         body {
-            background-color: var(--bg-primary);
-            background-image: 
-                radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
-                radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.10) 0%, transparent 40%);
-            color: var(--text-main);
+            background-color: var(--bg);
+            color: var(--text-primary);
             font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-            line-height: 1.6;
+            line-height: 1.65;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         .font-mono {
             font-family: 'JetBrains Mono', monospace;
         }
 
+        .text-sec { color: var(--text-secondary) !important; }
+        .text-mut { color: var(--text-muted) !important; }
+
+        /* Ambient Sections */
+        .ambient-wrap {
+            position: relative;
+        }
+
+        .ambient-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .blob-hero {
+            width: 520px;
+            height: 420px;
+            top: -120px;
+            right: -60px;
+            background: radial-gradient(circle, var(--glow-hero), transparent 70%);
+        }
+
+        .blob-manifesto {
+            width: 680px;
+            height: 360px;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background:
+                radial-gradient(circle at 38% 50%, var(--glow-violet), transparent 65%),
+                radial-gradient(circle at 70% 50%, var(--glow-magenta), transparent 65%);
+        }
+
+        .blob-projects {
+            width: 540px;
+            height: 380px;
+            top: -70px;
+            left: -120px;
+            background: radial-gradient(circle, var(--glow-teal), transparent 70%);
+        }
+
+        .z-content {
+            position: relative;
+            z-index: 1;
+        }
+
         /* Navbar */
-        .navbar-glass {
-            background: rgba(9, 13, 22, 0.82);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-glass);
+        .navbar-editorial {
+            background: var(--nav-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.9rem 0;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .brand-orb {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: conic-gradient(from 210deg, #ff4b6e, #8b5cf6, #38bdf8, #2dd4bf, #ff4b6e);
+            box-shadow: 0 0 18px rgba(139, 92, 246, 0.45);
+            flex-shrink: 0;
+        }
+
+        .nav-link-clean {
+            color: var(--text-secondary) !important;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.35rem 0.7rem !important;
+            transition: color 0.18s ease;
+        }
+
+        .nav-link-clean:hover {
+            color: var(--text-primary) !important;
+        }
+
+        /* Theme Toggle Pill (matching reference) */
+        .theme-switch {
+            width: 44px;
+            height: 24px;
+            border-radius: 999px;
+            background: rgba(139, 92, 246, 0.28);
+            border: 1px solid rgba(139, 92, 246, 0.55);
+            position: relative;
+            cursor: pointer;
+            padding: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .theme-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 22px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #c4b5fd;
+            box-shadow: 0 0 8px rgba(139, 92, 246, 0.7);
+            transition: transform 0.22s ease, background-color 0.2s ease;
+        }
+
+        [data-theme="light"] .theme-switch {
+            background: rgba(124, 58, 237, 0.16);
+            border-color: rgba(124, 58, 237, 0.45);
+        }
+
+        [data-theme="light"] .theme-switch::after {
+            transform: translateX(-19px);
+            background: #7c3aed;
+            box-shadow: none;
+        }
+
+        /* Pills & Buttons */
+        .kicker-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--pill-bg);
+            color: var(--pill-text);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 5px;
+        }
+
+        .kicker-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-teal);
+            box-shadow: 0 0 8px var(--accent-teal);
+        }
+
+        .btn-cta-solid {
+            background: var(--cta-bg);
+            color: var(--cta-text);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.62rem 1.35rem;
+            border-radius: 6px;
+            border: 1px solid var(--cta-bg);
+            transition: transform 0.16s ease, background-color 0.16s ease;
+        }
+
+        .btn-cta-solid:hover {
+            background: var(--cta-hover);
+            border-color: var(--cta-hover);
+            color: var(--cta-text);
+            transform: translateY(-1px);
+        }
+
+        .btn-cta-ghost {
+            background: transparent;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.62rem 1.2rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-strong);
+            transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+        }
+
+        .btn-cta-ghost:hover {
+            background: var(--bg-surface-hover);
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .icon-link-clean {
+            color: var(--text-secondary);
+            font-size: 1.15rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            border: 1px solid var(--border-subtle);
+            text-decoration: none;
+            transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+        }
+
+        .icon-link-clean:hover {
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+            background: var(--bg-surface-hover);
         }
 
         /* Hero */
         .hero-section {
-            padding: 110px 0 80px;
-            border-bottom: 1px solid var(--border-glass);
+            padding: 132px 0 92px;
         }
 
-        .status-pill {
+        .hero-title {
+            font-size: clamp(2.15rem, 4.4vw, 3.35rem);
+            font-weight: 600;
+            letter-spacing: -0.025em;
+            line-height: 1.18;
+            color: var(--text-primary);
+        }
+
+        .hero-art {
+            width: 100%;
+            max-width: 460px;
+            height: auto;
+            display: block;
+            margin-left: auto;
+        }
+
+        .float-slow {
+            animation: floatY 6.5s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .float-alt {
+            animation: floatY 8s ease-in-out infinite reverse;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .float-slow, .float-alt { animation: none; }
+        }
+
+        /* Manifesto + 3 Borderless Columns */
+        .manifesto-section {
+            padding: 84px 0 96px;
+        }
+
+        .manifesto-title {
+            font-size: clamp(1.95rem, 3.8vw, 3rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.22;
+            max-width: 820px;
+            color: var(--text-primary);
+        }
+
+        .segment-bars {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: rgba(34, 197, 94, 0.1);
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            color: #4ade80;
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 0.85rem;
+            gap: 5px;
+        }
+
+        .segment-bars span {
+            display: inline-block;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--accent-teal);
+        }
+
+        .pillar-icon {
+            font-size: 1.55rem;
+            color: var(--accent-teal);
+            margin-bottom: 0.9rem;
+            display: inline-block;
+        }
+
+        .pillar-title {
+            font-size: 1rem;
             font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.45rem;
         }
 
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background-color: #22c55e;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #22c55e;
+        .pillar-text {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 300px;
         }
 
-        .gradient-text {
-            background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        /* Projects Showcase */
+        .projects-section {
+            padding: 96px 0 88px;
         }
 
-        /* Glass Cards */
-        .glass-card {
-            background: var(--card-glass);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border-glass);
-            border-radius: 16px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            height: 100%;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(56, 189, 248, 0.45);
-            box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.6), 0 0 20px rgba(59, 130, 246, 0.12);
-        }
-
-        .project-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            background: rgba(59, 130, 246, 0.12);
-            color: #60a5fa;
-            border: 1px solid rgba(59, 130, 246, 0.25);
-        }
-
-        .tech-badge {
-            background: rgba(30, 41, 59, 0.9);
-            color: #cbd5e1;
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            font-weight: 500;
-            padding: 5px 10px;
-            border-radius: 6px;
-        }
-
-        /* Buttons */
-        .btn-whatsapp {
-            background-color: var(--accent-whatsapp);
-            color: #052e16;
-            font-weight: 700;
-            border: none;
-            transition: all 0.2s ease;
-        }
-
-        .btn-whatsapp:hover {
-            background-color: #16a34a;
-            color: #ffffff;
-            transform: translateY(-2px);
-        }
-
-        .btn-primary-glow {
-            background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
-            color: #ffffff;
+        .section-kicker-plain {
+            font-size: 0.72rem;
             font-weight: 600;
-            border: none;
-        }
-
-        .btn-primary-glow:hover {
-            background: linear-gradient(135deg, #1d4ed8 0%, #0369a1 100%);
-            color: #ffffff;
-        }
-
-        /* Section Headings */
-        .section-tag {
-            font-family: 'JetBrains Mono', monospace;
-            color: #38bdf8;
-            font-size: 0.85rem;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            color: var(--text-muted);
+        }
+
+        .section-display-upper {
+            font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+            font-weight: 300;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+        }
+
+        .section-display-clean {
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .tech-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.4rem 1.85rem;
+            color: var(--text-secondary);
+            opacity: 0.85;
+            font-size: 0.95rem;
             font-weight: 600;
         }
 
-        /* Timeline */
-        .timeline-item {
-            position: relative;
-            padding-left: 28px;
-            border-left: 2px solid rgba(56, 189, 248, 0.3);
+        .tech-strip-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            letter-spacing: -0.01em;
         }
 
-        .timeline-item::before {
+        /* Colorful Visual Showcase Cards */
+        .showcase-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 256px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.15rem 1.25rem 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: var(--shadow-card);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+            isolation: isolate;
+        }
+
+        .showcase-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .showcase-card::after {
             content: '';
             position: absolute;
-            left: -7px;
-            top: 6px;
-            width: 12px;
-            height: 12px;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(10, 10, 14, 0.18) 0%, rgba(10, 10, 14, 0.42) 48%, rgba(10, 10, 14, 0.86) 100%);
+            z-index: -1;
+        }
+
+        .showcase-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            transition: transform 0.45s ease;
+            opacity: 0.9;
+        }
+
+        .showcase-card:hover .showcase-svg {
+            transform: scale(1.045);
+        }
+
+        .theme-slate { background: linear-gradient(135deg, #274463 0%, #3b6998 52%, #132030 100%); }
+        .theme-teal  { background: linear-gradient(135deg, #0f5f68 0%, #14a098 55%, #0d2b31 100%); }
+        .theme-indigo { background: linear-gradient(135deg, #25205d 0%, #4f46e5 55%, #161529 100%); }
+        .theme-ochre { background: linear-gradient(135deg, #654f0f 0%, #b88b19 56%, #241d0b 100%); }
+        .theme-rose  { background: linear-gradient(135deg, #70183a 0%, #d42f59 55%, #26101b 100%); }
+        .theme-violet { background: linear-gradient(135deg, #32165c 0%, #7c3aed 55%, #171224 100%); }
+
+        .showcase-pill {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            background: rgba(15, 23, 42, 0.58);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #e2e8f0;
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            padding: 4px 9px;
+            border-radius: 4px;
+        }
+
+        .showcase-pill-live {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: rgba(52, 211, 153, 0.55);
+            color: #a7f3d0;
+        }
+
+        .showcase-title {
+            font-size: 1.24rem;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -0.015em;
+            line-height: 1.25;
+            margin-bottom: 0.2rem;
+        }
+
+        .showcase-sub {
+            font-size: 0.77rem;
+            color: rgba(241, 245, 249, 0.78);
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 0.65rem;
+        }
+
+        .showcase-desc {
+            font-size: 0.81rem;
+            color: rgba(241, 245, 249, 0.84);
+            line-height: 1.45;
+            margin-bottom: 0.85rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .showcase-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            padding-top: 0.7rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+        }
+
+        .btn-card-primary {
+            background: #ffffff;
+            color: #111827;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0.34rem 0.78rem;
+            border-radius: 5px;
+            border: 1px solid #ffffff;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: opacity 0.15s ease;
+        }
+
+        .btn-card-primary:hover {
+            color: #111827;
+            opacity: 0.88;
+        }
+
+        .btn-card-ghost {
+            background: rgba(15, 23, 42, 0.45);
+            color: #f8fafc;
+            font-size: 0.76rem;
+            font-weight: 500;
+            padding: 0.34rem 0.68rem;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            backdrop-filter: blur(6px);
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-card-ghost:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.45);
+            color: #ffffff;
+        }
+
+        /* Divider */
+        .hairline-top {
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* Repo Cards */
+        .repo-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 1.25rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .repo-card:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-surface-hover);
+            transform: translateY(-3px);
+        }
+
+        .chip-minimal {
+            background: var(--chip-bg);
+            color: var(--chip-text);
+            border: 1px solid var(--border-subtle);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .chip-accent {
+            color: var(--accent-teal);
+            border-color: rgba(45, 212, 191, 0.3);
+        }
+
+        .filter-pill {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.36rem 0.9rem;
+            border-radius: 999px;
+            transition: all 0.16s ease;
+        }
+
+        .filter-pill:hover {
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+        }
+
+        .filter-pill.active {
+            background: var(--cta-bg);
+            color: var(--cta-text);
+            border-color: var(--cta-bg);
+            font-weight: 600;
+        }
+
+        /* Editorial Timeline */
+        .timeline-clean {
+            position: relative;
+            padding-left: 1.5rem;
+            border-left: 1px solid var(--border-strong);
+        }
+
+        .timeline-clean::before {
+            content: '';
+            position: absolute;
+            left: -4.5px;
+            top: 7px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: #38bdf8;
-            box-shadow: 0 0 10px #38bdf8;
+            background: var(--accent-teal);
+            box-shadow: 0 0 10px var(--accent-teal);
+        }
+
+        /* Contact CTA */
+        .cta-panel {
+            position: relative;
+            border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            padding: 3.25rem 2rem;
+            overflow: hidden;
+        }
+
+        .cta-panel::before {
+            content: '';
+            position: absolute;
+            width: 420px;
+            height: 220px;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, var(--glow-violet), transparent 70%);
+            filter: blur(50px);
+            pointer-events: none;
         }
 
         /* Floating WhatsApp */
         .whatsapp-float {
             position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 58px;
-            height: 58px;
-            background-color: #22c55e;
+            bottom: 22px;
+            right: 22px;
+            width: 52px;
+            height: 52px;
+            background: #22c55e;
             color: #ffffff;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.8rem;
-            box-shadow: 0 8px 24px rgba(34, 197, 94, 0.4);
+            font-size: 1.55rem;
+            box-shadow: 0 10px 24px rgba(34, 197, 94, 0.35);
             z-index: 1050;
             text-decoration: none;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
         .whatsapp-float:hover {
-            transform: scale(1.08);
+            transform: scale(1.07);
             color: #ffffff;
-            box-shadow: 0 12px 28px rgba(34, 197, 94, 0.55);
+            box-shadow: 0 14px 28px rgba(34, 197, 94, 0.48);
+        }
+
+        @media (max-width: 991.98px) {
+            .hero-section { padding: 112px 0 64px; }
+            .hero-art { margin: 1.5rem auto 0; max-width: 340px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-glass fixed-top">
+    <!-- Navbar Minimalista -->
+    <nav class="navbar navbar-expand-lg navbar-editorial fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold font-mono text-white" href="#">
-                <span class="text-info">&lt;</span>BastianContreras<span class="text-info">/&gt;</span>
+            <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#" style="color: var(--text-primary);">
+                <span class="brand-orb" aria-hidden="true"></span>
+                <span class="fw-semibold" style="font-size: 0.96rem; letter-spacing: -0.02em;">bastián.</span>
             </a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navMenu">
-                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-                    <li class="nav-item"><a class="nav-link text-light" href="#proyectos">Destacados</a></li>
-                    <li class="nav-item"><a class="nav-link text-light" href="#repositorios">Repositorios</a></li>
-                    <li class="nav-item"><a class="nav-link text-light" href="#stack">Stack Técnico</a></li>
-                    <li class="nav-item"><a class="nav-link text-light" href="#formacion">Formación</a></li>
-                    <li class="nav-item"><a class="nav-link text-light" href="#experiencia">Experiencia</a></li>
-                    <li class="nav-item mt-2 mt-lg-0">
-                        <a href="https://wa.me/56966750104?text=Hola%20Bastian,%20vi%20tu%20portafolio%20profesional%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" class="btn btn-whatsapp btn-sm px-3 py-2 rounded-pill">
-                            <i class="bi bi-whatsapp me-1"></i> Contáctame
-                        </a>
-                    </li>
+
+            <div class="d-flex align-items-center gap-2 order-lg-3 ms-auto ms-lg-3">
+                <a href="cv.html" class="nav-link-clean d-none d-sm-inline-flex align-items-center gap-1 text-decoration-none">
+                    <i class="bi bi-file-earmark-person"></i><span>CV</span>
+                </a>
+                <button type="button" id="themeToggle" class="theme-switch" aria-label="Cambiar modo oscuro o claro" title="Cambiar tema"></button>
+                <button class="navbar-toggler border-0 shadow-none ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse order-lg-2 justify-content-end" id="navMenu">
+                <ul class="navbar-nav align-items-lg-center gap-lg-1 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link nav-link-clean" href="#proyectos">Proyectos</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-clean" href="#repositorios">Repositorios</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-clean" href="#trayectoria">Trayectoria</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-clean" href="#contacto">Contacto</a></li>
+                    <li class="nav-item d-sm-none"><a class="nav-link nav-link-clean" href="cv.html">Currículum (CV)</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="hero-section">
-        <div class="container">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-8">
-                    <div class="status-pill mb-4">
-                        <span class="status-dot"></span>
-                        Disponible para proyectos y roles Full Stack / Backend / Data
+    <!-- Hero Asimétrico -->
+    <header class="hero-section ambient-wrap">
+        <div class="ambient-blob blob-hero" aria-hidden="true"></div>
+        <div class="container z-content">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-7">
+                    <div class="kicker-pill mb-4">
+                        <span class="kicker-dot" aria-hidden="true"></span>
+                        Analista Programador &middot; Full Stack &amp; Data
                     </div>
-                    <h1 class="display-3 fw-extrabold gradient-text mb-3">
-                        Bastian Contreras
+
+                    <h1 class="hero-title mb-3">
+                        Hola, soy Bastián.<br>
+                        Construyo productos digitales.
                     </h1>
-                    <h2 class="h4 text-info fw-semibold mb-4">
-                        Analista Programador &bull; Full Stack Developer &bull; Python & Data Analytics
-                    </h2>
-                    <p class="lead text-secondary mb-4" style="max-width: 680px;">
-                        Desarrollador de software especializado en arquitecturas empresariales backend (<strong class="text-light">Java, C#, PHP, Python</strong>), aplicaciones web y móviles multiplataforma (<strong class="text-light">Angular, Flutter</strong>) y analítica de datos aplicada a procesos operativos.
+
+                    <p class="text-sec mb-4" style="max-width: 500px; font-size: 0.98rem;">
+                        Desarrollador de software enfocado en APIs empresariales (<strong style="color: var(--text-primary); font-weight: 600;">Java, C#, PHP, Python</strong>), aplicaciones web/móviles multiplataforma y analítica de datos aplicada. Disponible desde Linares / Santiago, Chile para roles remotos o híbridos.
                     </p>
-                    <div class="d-flex flex-wrap gap-3 pt-2">
-                        <a href="https://wa.me/56966750104?text=Hola%20Bastian,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" class="btn btn-whatsapp px-4 py-2.5 rounded-3">
-                            <i class="bi bi-whatsapp me-2"></i>Hablar por WhatsApp
+
+                    <div class="d-flex flex-wrap align-items-center gap-2 pt-1">
+                        <a href="#contacto" class="btn btn-cta-solid">Contactar</a>
+                        <a href="cv.html" class="btn btn-cta-ghost">
+                            <i class="bi bi-file-earmark-text me-1"></i>Ver CV
                         </a>
-                        <a href="mailto:bcontreras.nb@gmail.com?subject=Oportunidad%20Profesional%20-%20Portafolio" class="btn btn-primary-glow px-4 py-2.5 rounded-3">
-                            <i class="bi bi-envelope-fill me-2"></i>Enviar Correo
+                        <a href="cv.html?print=1" target="_blank" class="btn btn-cta-ghost" title="Abrir currículum listo para guardar como PDF">
+                            <i class="bi bi-download me-1"></i>PDF
                         </a>
-                        <a href="https://github.com/bcontrerasnb-cmd" target="_blank" class="btn btn-outline-light px-4 py-2.5 rounded-3">
-                            <i class="bi bi-github me-2"></i>GitHub
+                        <a href="https://github.com/bcontrerasnb-cmd" target="_blank" class="icon-link-clean" title="GitHub" aria-label="Perfil de GitHub">
+                            <i class="bi bi-github"></i>
+                        </a>
+                        <a href="https://wa.me/56966750104?text=Hola%20Bastian,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" class="icon-link-clean" title="WhatsApp" aria-label="Contactar por WhatsApp">
+                            <i class="bi bi-whatsapp"></i>
                         </a>
                     </div>
                 </div>
 
-                <!-- Quick Summary Card -->
-                <div class="col-lg-4">
-                    <div class="glass-card p-4">
-                        <div class="font-mono text-info small mb-3">// PERFIL EJECUTIVO</div>
-                        <ul class="list-unstyled mb-0 d-flex flex-column gap-3 small">
-                            <li class="d-flex align-items-start gap-2">
-                                <i class="bi bi-mortarboard-fill text-info fs-5"></i>
-                                <div>
-                                    <strong class="text-white d-block">Analista Programador</strong>
-                                    <span class="text-secondary">Titulado &mdash; CFT San Agustín</span>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-start gap-2">
-                                <i class="bi bi-bar-chart-line-fill text-warning fs-5"></i>
-                                <div>
-                                    <strong class="text-white d-block">Diplomado Python & Data Analytics</strong>
-                                    <span class="text-secondary">Universidad Andrés Bello (Cursando)</span>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-start gap-2">
-                                <i class="bi bi-patch-check-fill text-success fs-5"></i>
-                                <div>
-                                    <strong class="text-white d-block">Java Full Stack Developer</strong>
-                                    <span class="text-secondary">Certificación Talento Digital</span>
-                                </div>
-                            </li>
-                            <li class="d-flex align-items-start gap-2">
-                                <i class="bi bi-geo-alt-fill text-danger fs-5"></i>
-                                <div>
-                                    <strong class="text-white d-block">Ubicación</strong>
-                                    <span class="text-secondary">Linares / Santiago, Chile (Remoto / Híbrido)</span>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
+                <!-- Arte Geométrico Vectorial (Inline SVG inspirado en la referencia) -->
+                <div class="col-lg-5">
+                    <svg class="hero-art" viewBox="0 0 460 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M-20 155 C70 55, 190 250, 315 145 C395 78, 435 128, 490 95" stroke="#3b82f6" stroke-opacity="0.34" stroke-width="1.6"/>
+                        <path d="M10 190 C105 90, 225 275, 340 165 C415 95, 445 150, 500 120" stroke="#8b5cf6" stroke-opacity="0.28" stroke-width="1.4"/>
+                        <path d="M35 225 C140 125, 250 295, 375 188 C430 142, 465 182, 505 162" stroke="#2dd4bf" stroke-opacity="0.22" stroke-width="1.2"/>
+
+                        <circle class="float-slow" cx="315" cy="96" r="50" stroke="#7c3aed" stroke-opacity="0.72" stroke-width="2.2"/>
+                        <circle class="float-alt" cx="218" cy="182" r="24" fill="#ff4b6e"/>
+                        <circle class="float-slow" cx="366" cy="176" r="16" fill="#2dd4bf"/>
+                        <path class="float-alt" d="M274 226 L364 268 A49 49 0 0 1 274 226 Z" stroke="#ec4899" stroke-opacity="0.82" stroke-width="2.2" fill="none" stroke-linejoin="round"/>
+                    </svg>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Proyectos Destacados Section -->
-    <section id="proyectos" class="py-5">
-        <div class="container py-4">
-            <div class="text-center mb-5">
-                <span class="section-tag">Portafolio Técnico</span>
-                <h2 class="display-6 fw-bold text-white mt-1">Proyectos Destacados</h2>
-                <p class="text-secondary mx-auto" style="max-width: 620px;">
-                    Soluciones principales construidas bajo estándares de arquitectura limpia, integridad transaccional y despliegue multiplataforma.
+    <!-- Propuesta de Valor & 3 Especialidades sin cajas -->
+    <section class="manifesto-section ambient-wrap">
+        <div class="ambient-blob blob-manifesto" aria-hidden="true"></div>
+        <div class="container z-content">
+            <h2 class="manifesto-title mb-4">
+                Desarrollo sitios web, APIs empresariales y sistemas de datos.
+            </h2>
+
+            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-5">
+                <p class="text-sec mb-0" style="max-width: 640px; font-size: 0.92rem;">
+                    Diseño soluciones completas desde el modelado relacional y la lógica de negocio hasta interfaces web rápidas y desplegables en la nube con Django, Flask, Spring Boot, .NET, CodeIgniter, Angular y Flutter.
                 </p>
+                <div class="segment-bars flex-shrink-0" aria-hidden="true">
+                    <span style="width: 24px; opacity: 1;"></span>
+                    <span style="width: 14px; opacity: 0.85;"></span>
+                    <span style="width: 10px; opacity: 0.65;"></span>
+                    <span style="width: 6px; opacity: 0.45;"></span>
+                    <span style="width: 4px; opacity: 0.25;"></span>
+                </div>
             </div>
 
-            <div class="row g-4">
-                <!-- Proyecto 1: Field Operations -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card p-4 d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="project-icon"><i class="bi bi-diagram-3-fill"></i></div>
-                            <span class="badge bg-primary bg-opacity-25 text-info border border-info border-opacity-25">Dual Web + Mobile</span>
-                        </div>
-                        <h5 class="fw-bold text-white mb-2">Ecosistema Field Operations</h5>
-                        <p class="small text-secondary mb-3">
-                            Plataforma integral para central de despacho web y operadores en terreno. Sincronización reactiva de órdenes de trabajo y cambio de estados operativos.
-                        </p>
-                        <div class="d-flex flex-wrap gap-1 mb-4">
-                            <span class="tech-badge">Angular</span>
-                            <span class="tech-badge">Flutter</span>
-                            <span class="tech-badge">Dart</span>
-                            <span class="tech-badge">RxJS</span>
-                        </div>
-                        <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex gap-2">
-                            <a href="https://github.com/bcontrerasnb-cmd/field-operations-dual-app" target="_blank" class="btn btn-sm btn-outline-light flex-fill">
-                                <i class="bi bi-github me-1"></i>Código
-                            </a>
-                            <a href="https://bcontrerasnb-cmd.github.io/field-operations-dual-app/" target="_blank" class="btn btn-sm btn-primary-glow flex-fill">
-                                <i class="bi bi-box-arrow-up-right me-1"></i>Ver Demo
-                            </a>
-                        </div>
-                    </div>
+            <div class="row g-4 g-lg-5 pt-2">
+                <div class="col-md-4">
+                    <i class="bi bi-window-stack pillar-icon"></i>
+                    <h3 class="pillar-title">Web &amp; Mobile Apps</h3>
+                    <p class="pillar-text mb-0">
+                        Interfaces reactivas y multiplataforma con Angular, Flutter, JavaScript ES6+ y Bootstrap orientadas a operaciones reales.
+                    </p>
                 </div>
-
-                <!-- Proyecto 2: Tablero Kanban -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card p-4 d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="project-icon"><i class="bi bi-kanban-fill"></i></div>
-                            <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25">Live App</span>
-                        </div>
-                        <h5 class="fw-bold text-white mb-2">Tablero Kanban Interactivo</h5>
-                        <p class="small text-secondary mb-3">
-                            Gestor visual de flujo de trabajo ágil con soporte nativo Drag & Drop, columnas dinámicas y persistencia automática en el cliente mediante LocalStorage.
-                        </p>
-                        <div class="d-flex flex-wrap gap-1 mb-4">
-                            <span class="tech-badge">JavaScript ES6+</span>
-                            <span class="tech-badge">HTML5</span>
-                            <span class="tech-badge">CSS3 Grid</span>
-                            <span class="tech-badge">Bootstrap 5</span>
-                        </div>
-                        <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex gap-2">
-                            <a href="https://github.com/bcontrerasnb-cmd/kanban-board-web" target="_blank" class="btn btn-sm btn-outline-light flex-fill">
-                                <i class="bi bi-github me-1"></i>Código
-                            </a>
-                            <a href="https://bcontrerasnb-cmd.github.io/kanban-board-web/" target="_blank" class="btn btn-sm btn-primary-glow flex-fill">
-                                <i class="bi bi-box-arrow-up-right me-1"></i>Probar Kanban
-                            </a>
-                        </div>
-                    </div>
+                <div class="col-md-4">
+                    <i class="bi bi-hdd-network pillar-icon"></i>
+                    <h3 class="pillar-title">APIs &amp; Backend</h3>
+                    <p class="pillar-text mb-0">
+                        Servicios REST documentados con OpenAPI/Swagger, transacciones ACID y persistencia en PostgreSQL, SQL Server y SQLite.
+                    </p>
                 </div>
-
-                <!-- Proyecto 3: Helpdesk IT N2 -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card p-4 d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="project-icon"><i class="bi bi-headset"></i></div>
-                            <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25">Live App + API</span>
-                        </div>
-                        <h5 class="fw-bold text-white mb-2">Helpdesk IT & Soporte N2</h5>
-                        <p class="small text-secondary mb-3">
-                            Consola ITSM conectada a Web API corporativa para el ciclo de vida de tickets técnicos, reglas de escalamiento a Nivel 2, tablero Kanban y documentación OpenAPI.
-                        </p>
-                        <div class="d-flex flex-wrap gap-1 mb-4">
-                            <span class="tech-badge">C# .NET 10</span>
-                            <span class="tech-badge">EF Core</span>
-                            <span class="tech-badge">SQLite</span>
-                            <span class="tech-badge">Swagger</span>
-                        </div>
-                        <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex flex-wrap gap-2">
-                            <a href="https://github.com/bcontrerasnb-cmd/dotnet-helpdesk-api" target="_blank" class="btn btn-sm btn-outline-light" title="Repositorio en GitHub">
-                                <i class="bi bi-github me-1"></i>Código
-                            </a>
-                            <a href="https://dotnet-helpdesk-api.onrender.com/index.html" target="_blank" class="btn btn-sm btn-outline-info" title="Documentación OpenAPI / Swagger">
-                                <i class="bi bi-braces me-1"></i>Swagger
-                            </a>
-                            <a href="https://bcontrerasnb-cmd.github.io/dotnet-helpdesk-api/?portfolio=https://bcontrerasnb-cmd.github.io/" target="_blank" class="btn btn-sm btn-primary-glow flex-fill">
-                                <i class="bi bi-box-arrow-up-right me-1"></i>Probar App
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Proyecto 4: Plataforma E-learning -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card p-4 d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="project-icon"><i class="bi bi-mortarboard-fill"></i></div>
-                            <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25">Live App + API</span>
-                        </div>
-                        <h5 class="fw-bold text-white mb-2">Plataforma E-learning</h5>
-                        <p class="small text-secondary mb-3">
-                            Portal académico institucional y API REST en capas para gestión de cursos, control transaccional de cupos, matrículas de estudiantes y documentación OpenAPI.
-                        </p>
-                        <div class="d-flex flex-wrap gap-1 mb-4">
-                            <span class="tech-badge">Java 21</span>
-                            <span class="tech-badge">Spring Boot 3</span>
-                            <span class="tech-badge">JPA / H2</span>
-                            <span class="tech-badge">Swagger</span>
-                        </div>
-                        <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex flex-wrap gap-2">
-                            <a href="https://github.com/bcontrerasnb-cmd/java-elearning-platform" target="_blank" class="btn btn-sm btn-outline-light" title="Repositorio en GitHub">
-                                <i class="bi bi-github me-1"></i>Código
-                            </a>
-                            <a href="https://java-elearning-platform.onrender.com/swagger-ui/index.html" target="_blank" class="btn btn-sm btn-outline-info" title="Documentación OpenAPI / Swagger">
-                                <i class="bi bi-braces me-1"></i>Swagger
-                            </a>
-                            <a href="https://bcontrerasnb-cmd.github.io/java-elearning-platform/?portfolio=https://bcontrerasnb-cmd.github.io/" target="_blank" class="btn btn-sm btn-primary-glow flex-fill">
-                                <i class="bi bi-box-arrow-up-right me-1"></i>Probar App
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Proyecto POS: Sistema Punto de Venta e Inventario -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="glass-card p-4 d-flex flex-column">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <div class="project-icon"><i class="bi bi-upc-scan"></i></div>
-                            <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25">Live App</span>
-                        </div>
-                        <h5 class="fw-bold text-white mb-2">Sistema POS &amp; Inventario</h5>
-                        <p class="small text-secondary mb-3">
-                            Terminal punto de venta con lector de código de barras, emisión de boletas electrónicas, alertas de stock crítico y transacciones ACID sobre SQLite3.
-                        </p>
-                        <div class="d-flex flex-wrap gap-1 mb-4">
-                            <span class="tech-badge">PHP 8.2</span>
-                            <span class="tech-badge">CodeIgniter 4</span>
-                            <span class="tech-badge">SQLite3</span>
-                            <span class="tech-badge">REST API</span>
-                        </div>
-                        <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex flex-wrap gap-2">
-                            <a href="https://github.com/bcontrerasnb-cmd/php-codeigniter-pos" target="_blank" class="btn btn-sm btn-outline-light" title="Repositorio en GitHub">
-                                <i class="bi bi-github me-1"></i>Código
-                            </a>
-                            <a href="https://php-codeigniter-pos.onrender.com/api/productos" target="_blank" class="btn btn-sm btn-outline-info" title="Endpoint JSON de Inventario">
-                                <i class="bi bi-filetype-json me-1"></i>API
-                            </a>
-                            <a href="https://php-codeigniter-pos.onrender.com/?portfolio=https://bcontrerasnb-cmd.github.io/" target="_blank" class="btn btn-sm btn-primary-glow flex-fill">
-                                <i class="bi bi-box-arrow-up-right me-1"></i>Probar App
-                            </a>
-                        </div>
-                    </div>
+                <div class="col-md-4">
+                    <i class="bi bi-graph-up-arrow pillar-icon"></i>
+                    <h3 class="pillar-title">Datos &amp; Automatización</h3>
+                    <p class="pillar-text mb-0">
+                        Análisis exploratorio en Python, tableros operativos, scripts PowerShell y despliegue en contenedores Docker / Render.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Todos los Repositorios de GitHub (Dinámico) -->
-    <section id="repositorios" class="py-5 border-top border-secondary border-opacity-25">
+    <!-- Proyectos Destacados (Galería Visual) -->
+    <section id="proyectos" class="projects-section ambient-wrap">
+        <div class="ambient-blob blob-projects" aria-hidden="true"></div>
+        <div class="container z-content">
+            <div class="mb-4">
+                <span class="section-kicker-plain d-block mb-1">Portafolio Técnico</span>
+                <h2 class="section-display-upper mb-2">Proyectos Destacados</h2>
+                <p class="text-sec mb-4" style="max-width: 520px; font-size: 0.92rem;">
+                    Sistemas construidos bajo arquitectura limpia, integridad transaccional y despliegues listos para probar en vivo.
+                </p>
+
+                <!-- Franja monocromática de tecnologías -->
+                <div class="tech-strip mb-5">
+                    <span class="tech-strip-item"><i class="bi bi-filetype-py"></i>Python</span>
+                    <span class="tech-strip-item"><i class="bi bi-cup-hot"></i>Java 21</span>
+                    <span class="tech-strip-item"><i class="bi bi-braces-asterisk"></i>.NET 10</span>
+                    <span class="tech-strip-item"><i class="bi bi-filetype-php"></i>PHP 8</span>
+                    <span class="tech-strip-item"><i class="bi bi-phone"></i>Flutter</span>
+                    <span class="tech-strip-item"><i class="bi bi-database"></i>PostgreSQL</span>
+                    <span class="tech-strip-item"><i class="bi bi-box-seam"></i>Docker</span>
+                </div>
+            </div>
+
+            <div class="row g-3 g-lg-4">
+                <!-- 1. Field Operations -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="showcase-card theme-slate">
+                        <svg class="showcase-svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <circle cx="305" cy="95" r="78" stroke="#93c5fd" stroke-opacity="0.22" stroke-width="1.5" fill="none"/>
+                            <circle cx="305" cy="95" r="46" stroke="#93c5fd" stroke-opacity="0.28" stroke-width="1.5" fill="none"/>
+                            <path d="M190 190 L265 130 L305 95 L355 58" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <circle cx="265" cy="130" r="6" fill="#38bdf8" fill-opacity="0.8"/>
+                            <circle cx="305" cy="95" r="8" fill="#ffffff" fill-opacity="0.85"/>
+                            <circle cx="355" cy="58" r="5" fill="#2dd4bf" fill-opacity="0.9"/>
+                        </svg>
+                        <span class="showcase-pill">Dual Web + Mobile</span>
+                        <div>
+                            <h3 class="showcase-title">Field Operations</h3>
+                            <div class="showcase-sub">Angular &middot; Flutter &middot; RxJS</div>
+                            <p class="showcase-desc">Central de despacho web y app para operadores en terreno con sincronización reactiva de órdenes.</p>
+                            <div class="showcase-actions">
+                                <a href="https://github.com/bcontrerasnb-cmd/field-operations-dual-app" target="_blank" class="btn-card-ghost"><i class="bi bi-github"></i>Código</a>
+                                <a href="https://bcontrerasnb-cmd.github.io/field-operations-dual-app/" target="_blank" class="btn-card-primary"><i class="bi bi-box-arrow-up-right"></i>Ver Demo</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 2. Tablero Kanban -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="showcase-card theme-teal">
+                        <svg class="showcase-svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="215" y="28" width="48" height="125" rx="6" fill="#ffffff" fill-opacity="0.09"/>
+                            <rect x="223" y="38" width="32" height="16" rx="3" fill="#5eead4" fill-opacity="0.35"/>
+                            <rect x="223" y="62" width="32" height="22" rx="3" fill="#ffffff" fill-opacity="0.18"/>
+                            <rect x="274" y="28" width="48" height="96" rx="6" fill="#ffffff" fill-opacity="0.09"/>
+                            <rect x="282" y="38" width="32" height="26" rx="3" fill="#ffffff" fill-opacity="0.22"/>
+                            <rect x="333" y="28" width="48" height="145" rx="6" fill="#ffffff" fill-opacity="0.09"/>
+                            <rect x="341" y="38" width="32" height="18" rx="3" fill="#2dd4bf" fill-opacity="0.45"/>
+                            <rect x="341" y="64" width="32" height="18" rx="3" fill="#ffffff" fill-opacity="0.16"/>
+                        </svg>
+                        <span class="showcase-pill showcase-pill-live">Live App</span>
+                        <div>
+                            <h3 class="showcase-title">Tablero Kanban Web</h3>
+                            <div class="showcase-sub">JavaScript ES6+ &middot; CSS Grid</div>
+                            <p class="showcase-desc">Gestor ágil con Drag &amp; Drop nativo, columnas dinámicas y persistencia automática en LocalStorage.</p>
+                            <div class="showcase-actions">
+                                <a href="https://github.com/bcontrerasnb-cmd/kanban-board-web" target="_blank" class="btn-card-ghost"><i class="bi bi-github"></i>Código</a>
+                                <a href="https://bcontrerasnb-cmd.github.io/kanban-board-web/" target="_blank" class="btn-card-primary"><i class="bi bi-box-arrow-up-right"></i>Probar Kanban</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 3. Helpdesk IT & Soporte N2 -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="showcase-card theme-indigo">
+                        <svg class="showcase-svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="225" y="42" width="145" height="90" rx="10" stroke="#a5b4fc" stroke-opacity="0.3" stroke-width="1.5" fill="#ffffff" fill-opacity="0.05"/>
+                            <path d="M242 98 L266 98 L280 68 L298 112 L314 82 L328 98 L354 98" stroke="#818cf8" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="354" cy="98" r="4" fill="#c4b5fd"/>
+                        </svg>
+                        <span class="showcase-pill showcase-pill-live">Live App + API</span>
+                        <div>
+                            <h3 class="showcase-title">Helpdesk IT N2</h3>
+                            <div class="showcase-sub">C# .NET 10 &middot; EF Core &middot; Swagger</div>
+                            <p class="showcase-desc">Consola ITSM con ciclo de tickets, reglas de escalamiento Nivel 2 y Web API documentada con OpenAPI.</p>
+                            <div class="showcase-actions">
+                                <a href="https://github.com/bcontrerasnb-cmd/dotnet-helpdesk-api" target="_blank" class="btn-card-ghost"><i class="bi bi-github"></i>Código</a>
+                                <a href="https://dotnet-helpdesk-api.onrender.com/index.html" target="_blank" class="btn-card-ghost"><i class="bi bi-braces"></i>Swagger</a>
+                                <a href="https://bcontrerasnb-cmd.github.io/dotnet-helpdesk-api/?portfolio=https://bcontrerasnb-cmd.github.io/" target="_blank" class="btn-card-primary"><i class="bi bi-box-arrow-up-right"></i>Probar App</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 4. Plataforma E-learning -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="showcase-card theme-ochre">
+                        <svg class="showcase-svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <polygon points="300,38 380,72 300,106 220,72" fill="#fde047" fill-opacity="0.16" stroke="#fde047" stroke-opacity="0.35" stroke-width="1.5"/>
+                            <path d="M250 86 L250 120 Q300 144 350 120 L350 86" fill="none" stroke="#fef08a" stroke-opacity="0.32" stroke-width="1.5"/>
+                            <circle cx="380" cy="116" r="5" fill="#fde047" fill-opacity="0.55"/>
+                        </svg>
+                        <span class="showcase-pill showcase-pill-live">Live App + API</span>
+                        <div>
+                            <h3 class="showcase-title">Plataforma E-learning</h3>
+                            <div class="showcase-sub">Java 21 &middot; Spring Boot 3 &middot; JPA</div>
+                            <p class="showcase-desc">Portal académico y API en capas para gestión de cursos, cupos transaccionales y matrículas en vivo.</p>
+                            <div class="showcase-actions">
+                                <a href="https://github.com/bcontrerasnb-cmd/java-elearning-platform" target="_blank" class="btn-card-ghost"><i class="bi bi-github"></i>Código</a>
+                                <a href="https://java-elearning-platform.onrender.com/swagger-ui/index.html" target="_blank" class="btn-card-ghost"><i class="bi bi-braces"></i>Swagger</a>
+                                <a href="https://bcontrerasnb-cmd.github.io/java-elearning-platform/?portfolio=https://bcontrerasnb-cmd.github.io/" target="_blank" class="btn-card-primary"><i class="bi bi-box-arrow-up-right"></i>Probar App</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 5. Sistema POS & Inventario -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="showcase-card theme-rose">
+                        <svg class="showcase-svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <g fill="#fda4af" fill-opacity="0.24">
+                                <rect x="242" y="34" width="6" height="86" rx="1"/>
+                                <rect x="253" y="34" width="3" height="86" rx="1"/>
+                                <rect x="262" y="34" width="10" height="86" rx="1"/>
+                                <rect x="278" y="34" width="4" height="86" rx="1"/>
+                                <rect x="288" y="34" width="7" height="86" rx="1"/>
+                                <rect x="301" y="34" width="3" height="86" rx="1"/>
+                                <rect x="310" y="34" width="11" height="86" rx="1"/>
+                                <rect x="328" y="34" width="5" height="86" rx="1"/>
+                                <rect x="339" y="34" width="8" height="86" rx="1"/>
+                                <rect x="353" y="34" width="4" height="86" rx="1"/>
+                            </g>
+                            <line x1="232" y1="78" x2="368" y2="78" stroke="#fb7185" stroke-width="2" stroke-opacity="0.7"/>
+                        </svg>
+                        <span class="showcase-pill showcase-pill-live">Live App + API</span>
+                        <div>
+                            <h3 class="showcase-title">Sistema POS &amp; Inventario</h3>
+                            <div class="showcase-sub">PHP 8.2 &middot; CodeIgniter 4 &middot; SQLite3</div>
+                            <p class="showcase-desc">Terminal punto de venta con lector de barras, boletas electrónicas, alertas de stock y transacciones ACID.</p>
+                            <div class="showcase-actions">
+                                <a href="https://github.com/bcontrerasnb-cmd/php-codeigniter-pos" target="_blank" class="btn-card-ghost"><i class="bi bi-github"></i>Código</a>
+                                <a href="https://php-codeigniter-pos.onrender.com/api/productos" target="_blank" class="btn-card-ghost"><i class="bi bi-filetype-json"></i>API</a>
+                                <a href="https://php-codeigniter-pos.onrender.com/?portfolio=https://bcontrerasnb-cmd.github.io/" target="_blank" class="btn-card-primary"><i class="bi bi-box-arrow-up-right"></i>Probar App</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- 6. Currículum Vitae Interactivo & PDF -->
+                <div class="col-md-6 col-lg-4">
+                    <article class="showcase-card theme-violet">
+                        <svg class="showcase-svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="252" y="26" width="108" height="136" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#c4b5fd" stroke-opacity="0.35" stroke-width="1.4"/>
+                            <rect x="268" y="46" width="44" height="8" rx="3" fill="#ddd6fe" fill-opacity="0.5"/>
+                            <rect x="268" y="64" width="74" height="5" rx="2" fill="#ffffff" fill-opacity="0.22"/>
+                            <rect x="268" y="76" width="62" height="5" rx="2" fill="#ffffff" fill-opacity="0.22"/>
+                            <rect x="268" y="96" width="74" height="5" rx="2" fill="#ffffff" fill-opacity="0.18"/>
+                            <rect x="268" y="108" width="54" height="5" rx="2" fill="#ffffff" fill-opacity="0.18"/>
+                            <circle cx="336" cy="50" r="9" fill="#2dd4bf" fill-opacity="0.5"/>
+                        </svg>
+                        <span class="showcase-pill">HTML &amp; PDF ATS</span>
+                        <div>
+                            <h3 class="showcase-title">Currículum Vitae</h3>
+                            <div class="showcase-sub">bcontrerasnb-cmd.github.io/cv.html</div>
+                            <p class="showcase-desc">Hoja de vida interactiva lista para lectura web o exportación directa a PDF con texto seleccionable.</p>
+                            <div class="showcase-actions">
+                                <a href="cv.html" class="btn-card-ghost"><i class="bi bi-eye"></i>Ver CV</a>
+                                <a href="cv.html?print=1" target="_blank" class="btn-card-primary"><i class="bi bi-download"></i>Descargar PDF</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Todos los Repositorios (GitHub API dinámico) -->
+    <section id="repositorios" class="py-5 hairline-top">
         <div class="container py-4">
-            <div class="text-center mb-4">
-                <span class="section-tag">Sincronización en Vivo &bull; GitHub API</span>
-                <h2 class="display-6 fw-bold text-white mt-1">Todos los Repositorios</h2>
-                <p class="text-secondary mx-auto" style="max-width: 620px;">
-                    Listado completo de mis proyectos públicos, sistemas institucionales y desarrollos full stack actualizados automáticamente desde mi perfil de GitHub.
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                <div>
+                    <span class="section-kicker-plain d-block mb-1">Sincronización en vivo &middot; GitHub API</span>
+                    <h2 class="section-display-clean mb-0">Todos los Repositorios</h2>
+                </div>
+                <p class="text-sec mb-0 small" style="max-width: 390px;">
+                    Proyectos públicos y desarrollos institucionales actualizados automáticamente desde mi perfil de GitHub.
                 </p>
             </div>
 
-            <!-- Filtros dinámicos por lenguaje -->
-            <div id="filtros-lenguaje" class="d-flex flex-wrap justify-content-center gap-2 mb-4">
-                <button class="btn btn-sm btn-primary-glow rounded-pill px-3 active" data-lang="Todos">Todos</button>
+            <div id="filtros-lenguaje" class="d-flex flex-wrap gap-2 mb-4">
+                <button class="filter-pill active" data-lang="Todos">Todos</button>
             </div>
 
-            <!-- Contenedor de tarjetas -->
-            <div id="github-repos-container" class="row g-4">
+            <div id="github-repos-container" class="row g-3">
                 <div class="col-12 text-center py-5">
-                    <div class="spinner-border text-info" role="status"></div>
-                    <p class="text-secondary mt-2 small font-mono">Conectando con api.github.com...</p>
+                    <div class="spinner-border spinner-border-sm" style="color: var(--accent-teal);" role="status"></div>
+                    <p class="text-mut mt-2 small font-mono">Conectando con api.github.com...</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Stack Tecnológico Section -->
-    <section id="stack" class="py-5 border-top border-secondary border-opacity-25">
+    <!-- Stack Tecnológico (Editorial limpio sin cajas pesadas) -->
+    <section id="stack" class="py-5 hairline-top">
         <div class="container py-4">
-            <div class="text-center mb-5">
-                <span class="section-tag">Herramientas & Ecosistemas</span>
-                <h2 class="display-6 fw-bold text-white mt-1">Stack Tecnológico</h2>
-            </div>
+            <span class="section-kicker-plain d-block mb-1">Herramientas &amp; Ecosistemas</span>
+            <h2 class="section-display-clean mb-5">Stack Tecnológico</h2>
 
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
-                    <div class="glass-card p-4">
-                        <h6 class="fw-bold text-info mb-3"><i class="bi bi-server me-2"></i>Backend & APIs</h6>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="tech-badge">Python (Django / Flask)</span>
-                            <span class="tech-badge">Java 21 (Spring Boot)</span>
-                            <span class="tech-badge">C# (.NET 10 / MVC5)</span>
-                            <span class="tech-badge">PHP 8 (CodeIgniter)</span>
-                            <span class="tech-badge">Node.js / Express</span>
-                            <span class="tech-badge">RESTful APIs</span>
-                        </div>
+            <div class="row g-4 g-lg-5">
+                <div class="col-sm-6 col-lg-3">
+                    <h3 class="h6 fw-semibold mb-3" style="color: var(--accent-teal);"><i class="bi bi-server me-2"></i>Backend &amp; APIs</h3>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="chip-minimal">Python (Django / Flask)</span>
+                        <span class="chip-minimal">Java 21 (Spring Boot)</span>
+                        <span class="chip-minimal">C# (.NET 10 / MVC5)</span>
+                        <span class="chip-minimal">PHP 8 (CodeIgniter)</span>
+                        <span class="chip-minimal">Node.js / Express</span>
+                        <span class="chip-minimal">RESTful APIs</span>
                     </div>
                 </div>
-
-                <div class="col-md-6 col-lg-3">
-                    <div class="glass-card p-4">
-                        <h6 class="fw-bold text-info mb-3"><i class="bi bi-window-sidebar me-2"></i>Frontend & Mobile</h6>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="tech-badge">Angular / TypeScript</span>
-                            <span class="tech-badge">Flutter / Dart</span>
-                            <span class="tech-badge">JavaScript ES6+</span>
-                            <span class="tech-badge">HTML5 / CSS3</span>
-                            <span class="tech-badge">Bootstrap 5</span>
-                            <span class="tech-badge">Tailwind CSS</span>
-                        </div>
+                <div class="col-sm-6 col-lg-3">
+                    <h3 class="h6 fw-semibold mb-3" style="color: var(--accent-teal);"><i class="bi bi-window-sidebar me-2"></i>Frontend &amp; Mobile</h3>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="chip-minimal">Angular / TypeScript</span>
+                        <span class="chip-minimal">Flutter / Dart</span>
+                        <span class="chip-minimal">JavaScript ES6+</span>
+                        <span class="chip-minimal">HTML5 / CSS3</span>
+                        <span class="chip-minimal">Bootstrap 5</span>
+                        <span class="chip-minimal">Tailwind CSS</span>
                     </div>
                 </div>
-
-                <div class="col-md-6 col-lg-3">
-                    <div class="glass-card p-4">
-                        <h6 class="fw-bold text-info mb-3"><i class="bi bi-database-fill-gear me-2"></i>Data & Bases de Datos</h6>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="tech-badge">Data Analytics (Python)</span>
-                            <span class="tech-badge">PostgreSQL / Supabase</span>
-                            <span class="tech-badge">Microsoft SQL Server</span>
-                            <span class="tech-badge">MySQL / MariaDB</span>
-                            <span class="tech-badge">Entity Framework Core</span>
-                            <span class="tech-badge">Spring Data JPA</span>
-                        </div>
+                <div class="col-sm-6 col-lg-3">
+                    <h3 class="h6 fw-semibold mb-3" style="color: var(--accent-teal);"><i class="bi bi-database-gear me-2"></i>Data &amp; Bases de Datos</h3>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="chip-minimal">Data Analytics (Python)</span>
+                        <span class="chip-minimal">PostgreSQL / Supabase</span>
+                        <span class="chip-minimal">SQL Server</span>
+                        <span class="chip-minimal">MySQL / MariaDB</span>
+                        <span class="chip-minimal">EF Core / JPA</span>
                     </div>
                 </div>
-
-                <div class="col-md-6 col-lg-3">
-                    <div class="glass-card p-4">
-                        <h6 class="fw-bold text-info mb-3"><i class="bi bi-cloud-check-fill me-2"></i>Cloud, QA & Ops</h6>
-                        <div class="d-flex flex-wrap gap-2">
-                            <span class="tech-badge">Git / GitHub</span>
-                            <span class="tech-badge">Swagger / OpenAPI</span>
-                            <span class="tech-badge">Render / Vercel</span>
-                            <span class="tech-badge">GitHub Pages</span>
-                            <span class="tech-badge">PowerShell / Automation</span>
-                            <span class="tech-badge">Soporte TI Nivel 2</span>
-                        </div>
+                <div class="col-sm-6 col-lg-3">
+                    <h3 class="h6 fw-semibold mb-3" style="color: var(--accent-teal);"><i class="bi bi-cloud-check me-2"></i>Cloud, QA &amp; Ops</h3>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="chip-minimal">Docker</span>
+                        <span class="chip-minimal">Git / GitHub</span>
+                        <span class="chip-minimal">Swagger / OpenAPI</span>
+                        <span class="chip-minimal">Render / GitHub Pages</span>
+                        <span class="chip-minimal">PowerShell / Automation</span>
+                        <span class="chip-minimal">Soporte TI Nivel 2</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Formación y Experiencia Section -->
-    <section class="py-5 border-top border-secondary border-opacity-25">
+    <!-- Formación & Experiencia -->
+    <section id="trayectoria" class="py-5 hairline-top">
         <div class="container py-4">
             <div class="row g-5">
-                <!-- Formación & Certificaciones -->
-                <div id="formacion" class="col-lg-6">
-                    <span class="section-tag">Credenciales</span>
-                    <h3 class="h2 fw-bold text-white mt-1 mb-4">Formación & Certificaciones</h3>
-                    
+                <div class="col-lg-6">
+                    <span class="section-kicker-plain d-block mb-1">Credenciales</span>
+                    <h2 class="section-display-clean mb-4">Formación &amp; Certificaciones</h2>
+
                     <div class="d-flex flex-column gap-4">
-                        <div class="timeline-item">
-                            <span class="badge bg-info text-dark fw-bold mb-1">En Curso &bull; 2026</span>
-                            <h5 class="fw-bold text-white mb-1">Diplomado en Python & Data Analytics</h5>
-                            <p class="text-info small mb-1">Universidad Andrés Bello (UNAB)</p>
-                            <p class="text-secondary small mb-0">
-                                Especialización en análisis exploratorio de datos, procesamiento estadístico, automatización con Python y visualización orientada a la toma de decisiones.
-                            </p>
+                        <div class="timeline-clean">
+                            <span class="font-mono small" style="color: var(--accent-teal);">EN CURSO &middot; 2026</span>
+                            <h3 class="h6 fw-bold mt-1 mb-1">Diplomado en Python &amp; Data Analytics</h3>
+                            <div class="small text-mut mb-1">Universidad Andrés Bello (UNAB)</div>
+                            <p class="small text-sec mb-0">Análisis exploratorio de datos, procesamiento estadístico, automatización con Python y visualización orientada a decisiones.</p>
                         </div>
 
-                        <div class="timeline-item">
-                            <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-25 mb-1">Certificación Oficial</span>
-                            <h5 class="fw-bold text-white mb-1">Desarrollador Full Stack Java</h5>
-                            <p class="text-info small mb-1">Talento Digital para Chile &mdash; Kibernum IT Academy</p>
-                            <p class="text-secondary small mb-0">
-                                Desarrollo de aplicaciones empresariales con Java, Spring Boot, persistencia relacional, consumo de APIs REST y despliegue web.
-                            </p>
+                        <div class="timeline-clean">
+                            <span class="font-mono small text-mut">CERTIFICACIÓN OFICIAL</span>
+                            <h3 class="h6 fw-bold mt-1 mb-1">Desarrollador Full Stack Java</h3>
+                            <div class="small text-mut mb-1">Talento Digital para Chile &mdash; Kibernum IT Academy</div>
+                            <p class="small text-sec mb-0">Aplicaciones empresariales con Java, Spring Boot, persistencia relacional, consumo de APIs REST y despliegue web.</p>
                         </div>
 
-                        <div class="timeline-item">
-                            <span class="badge bg-primary bg-opacity-25 text-primary border border-primary border-opacity-25 mb-1">Título Profesional</span>
-                            <h5 class="fw-bold text-white mb-1">Técnico de Nivel Superior Analista Programador</h5>
-                            <p class="text-info small mb-1">Centro de Formación Técnica San Agustín</p>
-                            <p class="text-secondary small mb-0">
-                                Arquitectura de software, ingeniería de requisitos, bases de datos relacionales, desarrollo web full stack y aseguramiento de calidad.
-                            </p>
+                        <div class="timeline-clean">
+                            <span class="font-mono small text-mut">TÍTULO PROFESIONAL</span>
+                            <h3 class="h6 fw-bold mt-1 mb-1">Técnico de Nivel Superior Analista Programador</h3>
+                            <div class="small text-mut mb-1">Centro de Formación Técnica San Agustín</div>
+                            <p class="small text-sec mb-0">Arquitectura de software, ingeniería de requisitos, bases de datos relacionales, desarrollo web full stack y calidad.</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Experiencia Técnica -->
-                <div id="experiencia" class="col-lg-6">
-                    <span class="section-tag">Trayectoria</span>
-                    <h3 class="h2 fw-bold text-white mt-1 mb-4">Experiencia Relevante</h3>
+                <div class="col-lg-6">
+                    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+                        <div>
+                            <span class="section-kicker-plain d-block mb-1">Experiencia</span>
+                            <h2 class="section-display-clean mb-0">Trayectoria Técnica</h2>
+                        </div>
+                        <a href="cv.html" class="small text-decoration-none fw-semibold" style="color: var(--accent-teal);">
+                            Ver CV completo <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
 
                     <div class="d-flex flex-column gap-4">
-                        <div class="timeline-item">
-                            <span class="badge bg-secondary bg-opacity-25 text-light mb-1">2026</span>
-                            <h5 class="fw-bold text-white mb-1">Desarrollador de Software Institucional & Docente TI</h5>
-                            <p class="text-info small mb-1">Colegio Concepción Linares & Desarrollo Independiente</p>
-                            <p class="text-secondary small mb-0">
-                                Diseño y despliegue en la nube de plataformas web de gestión institucional (inventario con QR, agendamiento de laboratorios y control de sesiones en Python/Django/Flask y PostgreSQL). Formación técnica en programación con Python y robótica educativa.
-                            </p>
+                        <div class="timeline-clean">
+                            <span class="font-mono small" style="color: var(--accent-teal);">2026</span>
+                            <h3 class="h6 fw-bold mt-1 mb-1">Desarrollador de Software Institucional &amp; Docente TI</h3>
+                            <div class="small text-mut mb-1">Colegio Concepción Linares &amp; Desarrollo Independiente</div>
+                            <p class="small text-sec mb-0">Diseño y despliegue en la nube de plataformas de inventario QR, agendamiento de laboratorios y control de sesiones (Python/Django/Flask y PostgreSQL), junto a talleres de programación y robótica.</p>
                         </div>
 
-                        <div class="timeline-item">
-                            <span class="badge bg-secondary bg-opacity-25 text-light mb-1">2017 &ndash; 2023</span>
-                            <h5 class="fw-bold text-white mb-1">Especialista Soporte Técnico Nivel 2, Backoffice & Capacitador</h5>
-                            <p class="text-info small mb-1">Atento S.A. &mdash; Campaña Grupo GTD</p>
-                            <p class="text-secondary small mb-0">
-                                Resolución de incidentes técnicos complejos escalados a Nivel 2, diagnóstico de conectividad y servicios corporativos, gestión de backoffice operativo y capacitación técnica a nuevos equipos.
-                            </p>
+                        <div class="timeline-clean">
+                            <span class="font-mono small text-mut">2017 &ndash; 2023</span>
+                            <h3 class="h6 fw-bold mt-1 mb-1">Ejecutivo Técnico Nivel 2, Backoffice &amp; Capacitador</h3>
+                            <div class="small text-mut mb-1">Atento S.A. &mdash; Campaña Grupo GTD</div>
+                            <p class="small text-sec mb-0">Resolución de incidentes técnicos escalados a Nivel 2, diagnóstico de conectividad corporativa, backoffice operativo y capacitación técnica a nuevos equipos.</p>
                         </div>
                     </div>
                 </div>
@@ -629,54 +1157,85 @@
         </div>
     </section>
 
-    <!-- Contact CTA Banner -->
+    <!-- Contacto Directo -->
     <section id="contacto" class="py-5">
-        <div class="container">
-            <div class="glass-card p-5 text-center border-info border-opacity-25">
-                <span class="section-tag">Contacto Directo</span>
-                <h2 class="display-6 fw-bold text-white mt-2 mb-3">¿Buscas un desarrollador para tu equipo o proyecto?</h2>
-                <p class="text-secondary mx-auto mb-4" style="max-width: 600px;">
-                    Escríbeme directamente por WhatsApp o envíame un correo electrónico. Respondo a la brevedad para coordinar una entrevista técnica.
-                </p>
-                <div class="d-flex flex-wrap justify-content-center gap-3">
-                    <a href="https://wa.me/56966750104?text=Hola%20Bastian,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20coordinar%20una%20conversaci%C3%B3n." target="_blank" class="btn btn-whatsapp btn-lg px-4">
-                        <i class="bi bi-whatsapp me-2"></i>WhatsApp
-                    </a>
-                    <a href="mailto:bcontreras.nb@gmail.com?subject=Contacto%20desde%20Portafolio%20Web" class="btn btn-primary-glow btn-lg px-4">
-                        <i class="bi bi-envelope-at-fill me-2"></i>Correo Electrónico
-                    </a>
+        <div class="container py-2">
+            <div class="cta-panel text-center">
+                <div class="z-content">
+                    <span class="section-kicker-plain d-block mb-2">Contacto Directo</span>
+                    <h2 class="section-display-clean mb-3">¿Trabajamos juntos en tu equipo o proyecto?</h2>
+                    <p class="text-sec mx-auto mb-4" style="max-width: 540px; font-size: 0.94rem;">
+                        Escríbeme por WhatsApp o correo electrónico para conversar sobre roles Full Stack, Backend, Data o proyectos a medida.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <a href="https://wa.me/56966750104?text=Hola%20Bastian,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20coordinar%20una%20conversaci%C3%B3n." target="_blank" class="btn btn-cta-solid">
+                            <i class="bi bi-whatsapp me-2"></i>WhatsApp
+                        </a>
+                        <a href="mailto:bcontreras.nb@gmail.com?subject=Contacto%20desde%20Portafolio%20Web" class="btn btn-cta-ghost">
+                            <i class="bi bi-envelope me-2"></i>bcontreras.nb@gmail.com
+                        </a>
+                        <a href="cv.html?print=1" target="_blank" class="btn btn-cta-ghost">
+                            <i class="bi bi-download me-2"></i>Descargar CV (PDF)
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="py-4 border-top border-secondary border-opacity-25 text-center text-secondary small">
-        <div class="container">
-            <p class="mb-1 text-light fw-semibold">Bastian Harry Contreras Aguilera &mdash; Software Developer</p>
-            <p class="mb-0">Desarrollado con Bootstrap 5 &bull; Sincronizado con GitHub API</p>
+    <footer class="py-4 hairline-top text-center small text-mut">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+            <span><strong style="color: var(--text-primary); font-weight: 600;">Bastián Harry Contreras Aguilera</strong> &mdash; Linares / Santiago, Chile</span>
+            <span class="font-mono">GitHub Pages &middot; Sincronizado con GitHub API</span>
         </div>
     </footer>
 
-    <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/56966750104?text=Hola%20Bastian,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" class="whatsapp-float" title="Contactar por WhatsApp">
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/56966750104?text=Hola%20Bastian,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte." target="_blank" class="whatsapp-float" title="Contactar por WhatsApp" aria-label="Contactar por WhatsApp">
         <i class="bi bi-whatsapp"></i>
     </a>
 
-    <!-- GitHub API Dynamic Repos Script -->
-   <!-- GitHub API Dynamic Multi-Language Repos Script -->
     <script>
+        // Selector de Tema Oscuro / Claro
+        (function () {
+            const root = document.documentElement;
+            const btn = document.getElementById('themeToggle');
+            const saved = localStorage.getItem('portfolio_theme') || 'dark';
+            applyTheme(saved);
+
+            btn.addEventListener('click', () => {
+                const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+                localStorage.setItem('portfolio_theme', next);
+            });
+
+            function applyTheme(theme) {
+                root.setAttribute('data-theme', theme);
+                root.setAttribute('data-bs-theme', theme);
+            }
+        })();
+
+        // Repositorios dinámicos GitHub API (multilenguaje + caché)
         document.addEventListener('DOMContentLoaded', () => {
             const username = 'bcontrerasnb-cmd';
             const container = document.getElementById('github-repos-container');
             const filtrosContainer = document.getElementById('filtros-lenguaje');
-            const CACHE_KEY = 'github_repos_multilang_v1';
-            const CACHE_TTL = 15 * 60 * 1000; // 15 minutos
+            const CACHE_KEY = 'github_repos_multilang_v2';
+            const CACHE_TTL = 15 * 60 * 1000;
             let todosLosRepos = [];
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
 
             async function cargarRepositorios() {
                 try {
-                    // 1. Revisar caché local para proteger el límite de la API de GitHub
                     const cacheRaw = sessionStorage.getItem(CACHE_KEY);
                     if (cacheRaw) {
                         const cache = JSON.parse(cacheRaw);
@@ -688,7 +1247,6 @@
                         }
                     }
 
-                    // 2. Obtener lista de repositorios
                     const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`);
                     if (!response.ok) throw new Error('Error al consultar la API de GitHub');
                     const data = await response.json();
@@ -698,16 +1256,15 @@
                         repo.name.toLowerCase() !== username
                     );
 
-                    // 3. Detectar TODOS los lenguajes usados en cada repositorio
                     todosLosRepos = await Promise.all(
                         reposFiltrados.map(async (repo) => {
                             try {
                                 const langRes = await fetch(repo.languages_url);
                                 if (langRes.ok) {
                                     const langObj = await langRes.json();
-                                    const listaLenguajes = Object.keys(langObj);
-                                    repo.detected_languages = listaLenguajes.length > 0
-                                        ? listaLenguajes
+                                    const lista = Object.keys(langObj);
+                                    repo.detected_languages = lista.length > 0
+                                        ? lista
                                         : (repo.language ? [repo.language] : ['Software']);
                                 } else {
                                     repo.detected_languages = repo.language ? [repo.language] : ['Software'];
@@ -719,7 +1276,6 @@
                         })
                     );
 
-                    // Guardar en caché
                     sessionStorage.setItem(CACHE_KEY, JSON.stringify({
                         timestamp: Date.now(),
                         data: todosLosRepos
@@ -727,11 +1283,11 @@
 
                     generarFiltros(todosLosRepos);
                     renderizarRepos(todosLosRepos);
-                } catch (error) {
+                } catch {
                     container.innerHTML = `
                         <div class="col-12 text-center py-4">
-                            <p class="text-secondary">No se pudieron cargar los repositorios automáticamente.</p>
-                            <a href="https://github.com/${username}?tab=repositories" target="_blank" class="btn btn-outline-info">
+                            <p class="text-sec">No se pudieron cargar los repositorios automáticamente.</p>
+                            <a href="https://github.com/${username}?tab=repositories" target="_blank" class="btn btn-cta-ghost">
                                 <i class="bi bi-github me-2"></i>Ver todos en GitHub
                             </a>
                         </div>
@@ -740,7 +1296,6 @@
             }
 
             function generarFiltros(repos) {
-                // Extraer lenguajes únicos de todos los proyectos
                 const setLenguajes = new Set();
                 repos.forEach(r => {
                     r.detected_languages.forEach(lang => {
@@ -750,7 +1305,7 @@
 
                 setLenguajes.forEach(lang => {
                     const btn = document.createElement('button');
-                    btn.className = 'btn btn-sm btn-outline-light rounded-pill px-3';
+                    btn.className = 'filter-pill';
                     btn.dataset.lang = lang;
                     btn.textContent = lang;
                     filtrosContainer.appendChild(btn);
@@ -758,27 +1313,20 @@
 
                 filtrosContainer.addEventListener('click', (e) => {
                     if (e.target.tagName !== 'BUTTON') return;
+                    filtrosContainer.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
 
-                    filtrosContainer.querySelectorAll('button').forEach(b => {
-                        b.classList.remove('btn-primary-glow', 'active');
-                        b.classList.add('btn-outline-light');
-                    });
-
-                    e.target.classList.remove('btn-outline-light');
-                    e.target.classList.add('btn-primary-glow', 'active');
-
-                    const langSeleccionado = e.target.dataset.lang;
-                    const filtrados = langSeleccionado === 'Todos'
+                    const lang = e.target.dataset.lang;
+                    const filtrados = lang === 'Todos'
                         ? todosLosRepos
-                        : todosLosRepos.filter(r => r.detected_languages.includes(langSeleccionado));
-
+                        : todosLosRepos.filter(r => r.detected_languages.includes(lang));
                     renderizarRepos(filtrados);
                 });
             }
 
             function renderizarRepos(repos) {
                 if (repos.length === 0) {
-                    container.innerHTML = '<div class="col-12 text-center text-secondary">No hay repositorios con ese filtro.</div>';
+                    container.innerHTML = '<div class="col-12 text-center text-sec py-4">No hay repositorios con ese filtro.</div>';
                     return;
                 }
 
@@ -787,41 +1335,40 @@
                         year: 'numeric',
                         month: 'short'
                     });
-                    const lenguajePrincipal = repo.detected_languages[0] || 'Software';
-                    const descripcion = repo.description || 'Repositorio de código fuente y documentación técnica.';
+                    const principal = escapeHtml(repo.detected_languages[0] || 'Software');
+                    const nombre = escapeHtml(repo.name);
+                    const descripcion = escapeHtml(repo.description || 'Repositorio de código fuente y documentación técnica.');
 
-                    // Combinar todos los lenguajes detectados + topics como insignias
-                    const badgesLenguajes = repo.detected_languages.map(l =>
-                        `<span class="tech-badge text-info border-info border-opacity-25">${l}</span>`
+                    const badgesLang = repo.detected_languages.map(l =>
+                        `<span class="chip-minimal chip-accent">${escapeHtml(l)}</span>`
                     );
                     const badgesTopics = (repo.topics || []).slice(0, 3).map(t =>
-                        `<span class="tech-badge">${t}</span>`
+                        `<span class="chip-minimal">${escapeHtml(t)}</span>`
                     );
-                    const todasLasInsignias = [...badgesLenguajes, ...badgesTopics].join('');
 
-                    const botonDemo = repo.homepage ? `
-                        <a href="${repo.homepage}" target="_blank" class="btn btn-sm btn-primary-glow flex-fill">
-                            <i class="bi bi-box-arrow-up-right me-1"></i>Demo
+                    const demoBtn = repo.homepage ? `
+                        <a href="${escapeHtml(repo.homepage)}" target="_blank" class="btn-card-primary" style="border-color: var(--border-subtle);">
+                            <i class="bi bi-box-arrow-up-right"></i>Demo
                         </a>
                     ` : '';
 
                     return `
                         <div class="col-md-6 col-lg-4">
-                            <div class="glass-card p-4 d-flex flex-column">
+                            <div class="repo-card">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25 font-mono">${lenguajePrincipal}</span>
-                                    <span class="small text-secondary font-mono"><i class="bi bi-clock-history me-1"></i>${fecha}</span>
+                                    <span class="font-mono small" style="color: var(--accent-teal); font-size: 0.72rem;">${principal}</span>
+                                    <span class="font-mono text-mut" style="font-size: 0.72rem;">${fecha}</span>
                                 </div>
-                                <h5 class="fw-bold text-white mb-2 text-truncate" title="${repo.name}">
-                                    <i class="bi bi-folder2-open text-info me-2"></i>${repo.name}
-                                </h5>
-                                <p class="small text-secondary mb-3">${descripcion}</p>
-                                <div class="d-flex flex-wrap gap-1 mb-3">${todasLasInsignias}</div>
-                                <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 d-flex gap-2">
-                                    <a href="${repo.html_url}" target="_blank" class="btn btn-sm btn-outline-light flex-fill">
-                                        <i class="bi bi-github me-1"></i>Ver Código
+                                <h3 class="h6 fw-semibold mb-2 text-truncate" title="${nombre}" style="color: var(--text-primary);">
+                                    ${nombre}
+                                </h3>
+                                <p class="small text-sec mb-3">${descripcion}</p>
+                                <div class="d-flex flex-wrap gap-1 mb-3">${badgesLang.concat(badgesTopics).join('')}</div>
+                                <div class="mt-auto pt-3 d-flex flex-wrap gap-2" style="border-top: 1px solid var(--border-subtle);">
+                                    <a href="${escapeHtml(repo.html_url)}" target="_blank" class="btn btn-cta-ghost btn-sm py-1 px-2.5" style="font-size: 0.76rem;">
+                                        <i class="bi bi-github me-1"></i>Código
                                     </a>
-                                    ${botonDemo}
+                                    ${demoBtn}
                                 </div>
                             </div>
                         </div>
