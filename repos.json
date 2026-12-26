@@ -1,0 +1,184 @@
+[
+  {
+    "name": "dotnet-helpdesk-api",
+    "html_url": "https://github.com/bcontrerasnb-cmd/dotnet-helpdesk-api",
+    "homepage": "",
+    "description": "",
+    "updated_at": "2026-12-14T14:56:07Z",
+    "topics": [],
+    "detected_languages": [
+      "HTML",
+      "JavaScript",
+      "C#",
+      "CSS",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "field-operations-dual-app",
+    "html_url": "https://github.com/bcontrerasnb-cmd/field-operations-dual-app",
+    "homepage": "https://field-operations-dual-app.vercel.app",
+    "description": "",
+    "updated_at": "2026-12-14T14:03:46Z",
+    "topics": [],
+    "detected_languages": [
+      "TypeScript",
+      "C++",
+      "HTML",
+      "Dart",
+      "CMake",
+      "CSS",
+      "Swift",
+      "C",
+      "Kotlin",
+      "Objective-C"
+    ]
+  },
+  {
+    "name": "campeonato-cmat-ccl",
+    "html_url": "https://github.com/bcontrerasnb-cmd/campeonato-cmat-ccl",
+    "homepage": "",
+    "description": "",
+    "updated_at": "2026-11-19T18:19:29Z",
+    "topics": [],
+    "detected_languages": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ]
+  },
+  {
+    "name": "descargas-alumnos",
+    "html_url": "https://github.com/bcontrerasnb-cmd/descargas-alumnos",
+    "homepage": "",
+    "description": "",
+    "updated_at": "2026-11-16T17:23:52Z",
+    "topics": [],
+    "detected_languages": [
+      "HTML",
+      "C",
+      "PowerShell",
+      "Batchfile"
+    ]
+  },
+  {
+    "name": "kanban-board-web",
+    "html_url": "https://github.com/bcontrerasnb-cmd/kanban-board-web",
+    "homepage": "",
+    "description": "",
+    "updated_at": "2026-11-03T20:39:48Z",
+    "topics": [],
+    "detected_languages": [
+      "TypeScript",
+      "SCSS",
+      "HTML"
+    ]
+  },
+  {
+    "name": "php-codeigniter-pos",
+    "html_url": "https://github.com/bcontrerasnb-cmd/php-codeigniter-pos",
+    "homepage": "",
+    "description": "",
+    "updated_at": "2026-11-03T19:32:50Z",
+    "topics": [],
+    "detected_languages": [
+      "PHP",
+      "Hack",
+      "JavaScript",
+      "CSS",
+      "HTML",
+      "Smarty",
+      "Dockerfile",
+      "Shell"
+    ]
+  },
+  {
+    "name": "java-elearning-platform",
+    "html_url": "https://github.com/bcontrerasnb-cmd/java-elearning-platform",
+    "homepage": "",
+    "description": "Plataforma E-learning: Java (Spring Boot) + MySQL API RESTful, Spring Data JPA, DTO Pattern",
+    "updated_at": "2026-11-03T18:56:16Z",
+    "topics": [],
+    "detected_languages": [
+      "HTML",
+      "Java",
+      "Dockerfile"
+    ]
+  },
+  {
+    "name": "sistema-laboratorios",
+    "html_url": "https://github.com/bcontrerasnb-cmd/sistema-laboratorios",
+    "homepage": "",
+    "description": "sistema-laboratorios ccl",
+    "updated_at": "2026-09-09T11:20:11Z",
+    "topics": [],
+    "detected_languages": [
+      "HTML",
+      "Python",
+      "CSS"
+    ]
+  },
+  {
+    "name": "vinilos-linares",
+    "html_url": "https://github.com/bcontrerasnb-cmd/vinilos-linares",
+    "homepage": "",
+    "description": "prototipo web de venta de vinilos ",
+    "updated_at": "2026-08-07T16:07:53Z",
+    "topics": [],
+    "detected_languages": [
+      "HTML",
+      "Python",
+      "CSS"
+    ]
+  },
+  {
+    "name": "dashboardsimce",
+    "html_url": "https://github.com/bcontrerasnb-cmd/dashboardsimce",
+    "homepage": "",
+    "description": "Tablero Estratégico SIMCE",
+    "updated_at": "2026-06-01T04:33:15Z",
+    "topics": [],
+    "detected_languages": [
+      "Python",
+      "HTML",
+      "Shell"
+    ]
+  },
+  {
+    "name": "InventarioCCL",
+    "html_url": "https://github.com/bcontrerasnb-cmd/InventarioCCL",
+    "homepage": "",
+    "description": "InventarioCCL",
+    "updated_at": "2026-05-31T21:57:47Z",
+    "topics": [],
+    "detected_languages": [
+      "HTML",
+      "Python",
+      "CSS"
+    ]
+  },
+  {
+    "name": "MiPrimerProyectoJava",
+    "html_url": "https://github.com/bcontrerasnb-cmd/MiPrimerProyectoJava",
+    "homepage": "",
+    "description": "",
+    "updated_at": "2026-02-13T00:27:03Z",
+    "topics": [],
+    "detected_languages": [
+      "Java"
+    ]
+  },
+  {
+    "name": "EcoMercado-Austral",
+    "html_url": "https://github.com/bcontrerasnb-cmd/EcoMercado-Austral",
+    "homepage": "",
+    "description": "e-commerce alimentos organicos, pagina administrador",
+    "updated_at": "2025-12-01T03:38:22Z",
+    "topics": [],
+    "detected_languages": [
+      "JavaScript",
+      "HTML",
+      "C#"
+    ]
+  }
+]
