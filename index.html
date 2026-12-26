@@ -747,7 +747,7 @@
                     </div>
 
                     <h1 class="hero-title mb-3">
-                        Hola, soy Bastián.<br>
+                        Hola, soy Bastian Contreras.<br>
                         Construyo productos digitales.
                     </h1>
 
@@ -757,11 +757,8 @@
 
                     <div class="d-flex flex-wrap align-items-center gap-2 pt-1">
                         <a href="#contacto" class="btn btn-cta-solid">Contactar</a>
-                        <a href="cv.html" class="btn btn-cta-ghost">
-                            <i class="bi bi-file-earmark-text me-1"></i>Ver CV
-                        </a>
                         <a href="cv.html?print=1" target="_blank" class="btn btn-cta-ghost" title="Abrir currículum listo para guardar como PDF">
-                            <i class="bi bi-download me-1"></i>PDF
+                            <i class="bi bi-download me-1"></i>Descargar Mi Curriculum
                         </a>
                         <a href="https://github.com/bcontrerasnb-cmd" target="_blank" class="icon-link-clean" title="GitHub" aria-label="Perfil de GitHub">
                             <i class="bi bi-github"></i>
@@ -1172,7 +1169,7 @@
                             <i class="bi bi-whatsapp me-2"></i>WhatsApp
                         </a>
                         <a href="mailto:bcontreras.nb@gmail.com?subject=Contacto%20desde%20Portafolio%20Web" class="btn btn-cta-ghost">
-                            <i class="bi bi-envelope me-2"></i>bcontreras.nb@gmail.com
+                            <i class="bi bi-envelope me-2"></i>Correo Electrónico
                         </a>
                         <a href="cv.html?print=1" target="_blank" class="btn btn-cta-ghost">
                             <i class="bi bi-download me-2"></i>Descargar CV (PDF)
@@ -1216,17 +1213,18 @@
             }
         })();
 
-        // Repositorios dinámicos GitHub API (multilenguaje + caché)
+        // Repositorios dinámicos: repos.json (estático, 0 rate limit) -> caché localStorage -> GitHub API (1 petición)
         document.addEventListener('DOMContentLoaded', () => {
             const username = 'bcontrerasnb-cmd';
             const container = document.getElementById('github-repos-container');
             const filtrosContainer = document.getElementById('filtros-lenguaje');
-            const CACHE_KEY = 'github_repos_multilang_v2';
-            const CACHE_TTL = 15 * 60 * 1000;
+            const CACHE_KEY = 'github_repos_cache_v3';
+            const CACHE_TTL = 60 * 60 * 1000; // 1 hora
             let todosLosRepos = [];
+            let filtrosInicializados = false;
 
             function escapeHtml(str) {
-                return String(str)
+                return String(str ?? '')
                     .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
                     .replace(/>/g, '&gt;')
@@ -1234,60 +1232,129 @@
                     .replace(/'/g, '&#039;');
             }
 
-            async function cargarRepositorios() {
+            function safeUrl(url) {
                 try {
-                    const cacheRaw = sessionStorage.getItem(CACHE_KEY);
-                    if (cacheRaw) {
-                        const cache = JSON.parse(cacheRaw);
-                        if (Date.now() - cache.timestamp < CACHE_TTL) {
-                            todosLosRepos = cache.data;
-                            generarFiltros(todosLosRepos);
-                            renderizarRepos(todosLosRepos);
-                            return;
-                        }
+                    const parsed = new URL(url, window.location.href);
+                    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                        return parsed.href;
+                    }
+                } catch {}
+                return '';
+            }
+
+            function readCache() {
+                try {
+                    const raw = localStorage.getItem(CACHE_KEY);
+                    if (!raw) return null;
+                    const parsed = JSON.parse(raw);
+                    return (parsed && Array.isArray(parsed.data)) ? parsed : null;
+                } catch {
+                    return null;
+                }
+            }
+
+            function writeCache(data) {
+                try {
+                    localStorage.setItem(CACHE_KEY, JSON.stringify({
+                        timestamp: Date.now(),
+                        data
+                    }));
+                } catch {}
+            }
+
+            function normalizarRepos(rawList) {
+                return rawList
+                    .filter(repo =>
+                        repo &&
+                        repo.name &&
+                        repo.name.toLowerCase() !== `${username}.github.io` &&
+                        repo.name.toLowerCase() !== username.toLowerCase()
+                    )
+                    .map(repo => {
+                        const detected = Array.isArray(repo.detected_languages) && repo.detected_languages.length > 0
+                            ? repo.detected_languages
+                            : (repo.language ? [repo.language] : ['Software']);
+                        return {
+                            name: repo.name,
+                            html_url: repo.html_url,
+                            homepage: repo.homepage || '',
+                            description: repo.description || '',
+                            updated_at: repo.updated_at,
+                            topics: Array.isArray(repo.topics) ? repo.topics : [],
+                            detected_languages: detected
+                        };
+                    });
+            }
+
+            async function cargarDesdeJsonEstatico() {
+                try {
+                    const res = await fetch(`./repos.json?t=${Math.floor(Date.now() / 300000)}`);
+                    if (!res.ok) return null;
+                    const data = await res.json();
+                    return Array.isArray(data) && data.length > 0 ? normalizarRepos(data) : null;
+                } catch {
+                    return null;
+                }
+            }
+
+            async function cargarDesdeGitHubApi() {
+                // Solo 1 petición HTTP (sin bucle N+1 a languages_url)
+                const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`);
+                if (!response.ok) {
+                    const err = new Error(`GitHub API respondió HTTP ${response.status}`);
+                    err.status = response.status;
+                    throw err;
+                }
+                const data = await response.json();
+                return normalizarRepos(data);
+            }
+
+            async function cargarRepositorios() {
+                const cache = readCache();
+                try {
+                    // 1. Catálogo estático repos.json (instantáneo y sin cuota API)
+                    const staticRepos = await cargarDesdeJsonEstatico();
+                    if (staticRepos) {
+                        todosLosRepos = staticRepos;
+                        writeCache(todosLosRepos);
+                        generarFiltros(todosLosRepos);
+                        renderizarRepos(todosLosRepos);
+                        return;
                     }
 
-                    const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`);
-                    if (!response.ok) throw new Error('Error al consultar la API de GitHub');
-                    const data = await response.json();
+                    // 2. Caché vigente en localStorage
+                    if (cache && (Date.now() - cache.timestamp < CACHE_TTL) && cache.data.length > 0) {
+                        todosLosRepos = cache.data;
+                        generarFiltros(todosLosRepos);
+                        renderizarRepos(todosLosRepos);
+                        return;
+                    }
 
-                    const reposFiltrados = data.filter(repo =>
-                        repo.name.toLowerCase() !== `${username}.github.io` &&
-                        repo.name.toLowerCase() !== username
-                    );
-
-                    todosLosRepos = await Promise.all(
-                        reposFiltrados.map(async (repo) => {
-                            try {
-                                const langRes = await fetch(repo.languages_url);
-                                if (langRes.ok) {
-                                    const langObj = await langRes.json();
-                                    const lista = Object.keys(langObj);
-                                    repo.detected_languages = lista.length > 0
-                                        ? lista
-                                        : (repo.language ? [repo.language] : ['Software']);
-                                } else {
-                                    repo.detected_languages = repo.language ? [repo.language] : ['Software'];
-                                }
-                            } catch {
-                                repo.detected_languages = repo.language ? [repo.language] : ['Software'];
-                            }
-                            return repo;
-                        })
-                    );
-
-                    sessionStorage.setItem(CACHE_KEY, JSON.stringify({
-                        timestamp: Date.now(),
-                        data: todosLosRepos
-                    }));
-
+                    // 3. Fallback directo (1 sola petición)
+                    todosLosRepos = await cargarDesdeGitHubApi();
+                    writeCache(todosLosRepos);
                     generarFiltros(todosLosRepos);
                     renderizarRepos(todosLosRepos);
-                } catch {
+                } catch (err) {
+                    console.warn('Error cargando repositorios:', err);
+
+                    // 4. Si existe caché vencido, mostrarlo igual
+                    if (cache && cache.data.length > 0) {
+                        todosLosRepos = cache.data;
+                        generarFiltros(todosLosRepos);
+                        renderizarRepos(todosLosRepos);
+                        return;
+                    }
+
+                    const detalle = err && err.status === 403
+                        ? 'Se alcanzó temporalmente el límite por hora de la API de GitHub.'
+                        : (err && err.message ? err.message : 'Error de conexión con GitHub.');
+
                     container.innerHTML = `
                         <div class="col-12 text-center py-4">
-                            <p class="text-sec">No se pudieron cargar los repositorios automáticamente.</p>
-                            <a href="https://github.com/${username}?tab=repositories" target="_blank" class="btn btn-cta-ghost">
+                            <p class="text-sec mb-1">No se pudieron cargar los repositorios automáticamente.</p>
+                            <p class="text-mut small font-mono mb-3">${escapeHtml(detalle)}</p>
+                            <a href="https://github.com/${username}?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn-cta-ghost">
                                 <i class="bi bi-github me-2"></i>Ver todos en GitHub
                             </a>
                         </div>
@@ -1296,10 +1363,13 @@
             }
 
             function generarFiltros(repos) {
+                if (filtrosInicializados) return;
+                filtrosInicializados = true;
+
                 const setLenguajes = new Set();
                 repos.forEach(r => {
                     r.detected_languages.forEach(lang => {
-                        if (lang !== 'Software') setLenguajes.add(lang);
+                        if (lang && lang !== 'Software') setLenguajes.add(lang);
                     });
                 });
 
@@ -1312,11 +1382,12 @@
                 });
 
                 filtrosContainer.addEventListener('click', (e) => {
-                    if (e.target.tagName !== 'BUTTON') return;
+                    const btn = e.target.closest('button[data-lang]');
+                    if (!btn) return;
                     filtrosContainer.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-                    e.target.classList.add('active');
+                    btn.classList.add('active');
 
-                    const lang = e.target.dataset.lang;
+                    const lang = btn.dataset.lang;
                     const filtrados = lang === 'Todos'
                         ? todosLosRepos
                         : todosLosRepos.filter(r => r.detected_languages.includes(lang));
@@ -1331,10 +1402,10 @@
                 }
 
                 container.innerHTML = repos.map(repo => {
-                    const fecha = new Date(repo.updated_at).toLocaleDateString('es-CL', {
-                        year: 'numeric',
-                        month: 'short'
-                    });
+                    const fechaObj = repo.updated_at ? new Date(repo.updated_at) : null;
+                    const fecha = (fechaObj && !isNaN(fechaObj))
+                        ? fechaObj.toLocaleDateString('es-CL', { year: 'numeric', month: 'short' })
+                        : '';
                     const principal = escapeHtml(repo.detected_languages[0] || 'Software');
                     const nombre = escapeHtml(repo.name);
                     const descripcion = escapeHtml(repo.description || 'Repositorio de código fuente y documentación técnica.');
@@ -1346,8 +1417,10 @@
                         `<span class="chip-minimal">${escapeHtml(t)}</span>`
                     );
 
-                    const demoBtn = repo.homepage ? `
-                        <a href="${escapeHtml(repo.homepage)}" target="_blank" class="btn-card-primary" style="border-color: var(--border-subtle);">
+                    const repoUrl = safeUrl(repo.html_url);
+                    const demoUrl = repo.homepage ? safeUrl(repo.homepage) : '';
+                    const demoBtn = demoUrl ? `
+                        <a href="${escapeHtml(demoUrl)}" target="_blank" rel="noopener noreferrer" class="btn-card-primary" style="border-color: var(--border-subtle);">
                             <i class="bi bi-box-arrow-up-right"></i>Demo
                         </a>
                     ` : '';
@@ -1365,7 +1438,7 @@
                                 <p class="small text-sec mb-3">${descripcion}</p>
                                 <div class="d-flex flex-wrap gap-1 mb-3">${badgesLang.concat(badgesTopics).join('')}</div>
                                 <div class="mt-auto pt-3 d-flex flex-wrap gap-2" style="border-top: 1px solid var(--border-subtle);">
-                                    <a href="${escapeHtml(repo.html_url)}" target="_blank" class="btn btn-cta-ghost btn-sm py-1 px-2.5" style="font-size: 0.76rem;">
+                                    <a href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-cta-ghost btn-sm py-1 px-2" style="font-size: 0.76rem;">
                                         <i class="bi bi-github me-1"></i>Código
                                     </a>
                                     ${demoBtn}

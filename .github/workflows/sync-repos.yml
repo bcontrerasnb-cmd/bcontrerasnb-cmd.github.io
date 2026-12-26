@@ -1,0 +1,80 @@
+name: Sync GitHub Repos JSON
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-repos-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate repos.json
+        env:
+          GH_TOKEN: ${{ github.token }}
+          USERNAME: bcontrerasnb-cmd
+        run: |
+          node -e '
+            const fs = require("fs");
+            const user = process.env.USERNAME;
+            const headers = {
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "github-pages-portfolio-sync",
+              "Authorization": `Bearer ${process.env.GH_TOKEN}`
+            };
+            (async () => {
+              const res = await fetch(`https://api.github.com/users/${user}/repos?sort=updated&per_page=100`, { headers });
+              if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+              const repos = await res.json();
+              const filtered = repos.filter(r =>
+                r.name.toLowerCase() !== `${user.toLowerCase()}.github.io` &&
+                r.name.toLowerCase() !== user.toLowerCase()
+              );
+              const out = [];
+              for (const r of filtered) {
+                let langs = r.language ? [r.language] : ["Software"];
+                try {
+                  const lr = await fetch(r.languages_url, { headers });
+                  if (lr.ok) {
+                    const obj = await lr.json();
+                    const keys = Object.keys(obj);
+                    if (keys.length > 0) langs = keys;
+                  }
+                } catch {}
+                out.push({
+                  name: r.name,
+                  html_url: r.html_url,
+                  homepage: r.homepage || "",
+                  description: r.description || "",
+                  updated_at: r.updated_at,
+                  topics: Array.isArray(r.topics) ? r.topics : [],
+                  detected_languages: langs
+                });
+              }
+              fs.writeFileSync("repos.json", JSON.stringify(out, null, 2) + "\n", "utf8");
+              console.log(`Generado repos.json con ${out.length} repositorios.`);
+            })();
+          '
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repos.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios en repos.json."
+          else
+            git commit -m "chore: actualizar repos.json automáticamente"
+            git push
+          fi
